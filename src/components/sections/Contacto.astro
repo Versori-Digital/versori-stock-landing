@@ -4,10 +4,10 @@ import { CONTACTO } from '../../config';
 
 <section
   id="contacto"
-  class="scroll-mt-16 border-b border-border py-20 sm:py-28"
+  class="scroll-mt-16 border-b border-border py-16 sm:py-28"
 >
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex flex-col items-center gap-2 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
       <div>
         <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">
           Contacto directo
@@ -21,22 +21,22 @@ import { CONTACTO } from '../../config';
       </p>
     </div>
 
-    <!-- 3 canales con identidad visual propia (mismo criterio que Descargas) -->
-    <div class="mt-10 grid gap-6 sm:mt-12 md:grid-cols-3">
+    <!-- 3 canales con identidad visual propia: centrados en móvil, alineados a la izquierda en desktop -->
+    <div class="mt-9 grid gap-5 sm:mt-12 sm:gap-6 md:grid-cols-3">
       <!-- WhatsApp -->
       <a
         href={CONTACTO.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        class="group relative flex flex-col justify-between overflow-hidden rounded-[12px] border border-border bg-surface p-7 transition-colors hover:border-[#1f7a45] sm:p-8"
+        class="group relative flex flex-col items-center justify-between overflow-hidden rounded-[12px] border border-border bg-surface p-6 text-center transition-colors hover:border-[#1f7a45] sm:p-8 md:items-stretch md:text-left"
       >
         <div
           aria-hidden="true"
           class="absolute inset-x-0 top-0 h-1 bg-[#25d366]"
         ></div>
 
-        <div>
-          <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-col items-center md:block">
+          <div class="flex w-full items-start justify-center gap-3 md:justify-between">
             <span
               aria-hidden="true"
               class="inline-flex h-12 w-12 items-center justify-center rounded-[10px] border border-[#b7e4c7] bg-[#e6f7ed] text-[#15803d]"
@@ -56,19 +56,21 @@ import { CONTACTO } from '../../config';
             </span>
             <span
               aria-hidden="true"
-              class="font-mono text-sm text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
+              class="absolute top-6 right-6 font-mono text-sm text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink md:static"
             >
               ↗
             </span>
           </div>
 
-          <h3 class="mt-5 font-display text-lg font-bold text-ink">WhatsApp</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+          <h3 class="mt-4 font-display text-lg font-bold text-ink md:mt-5">
+            WhatsApp
+          </h3>
+          <p class="mt-1.5 max-w-xs text-sm leading-relaxed text-ink-secondary md:max-w-none">
             Respuesta rápida para consultas, pruebas y soporte.
           </p>
         </div>
 
-        <p class="mt-6 font-mono text-xs font-bold text-ink group-hover:underline sm:text-sm">
+        <p class="mt-5 font-mono text-xs font-bold text-ink group-hover:underline sm:text-sm md:mt-6">
           {CONTACTO.whatsappDisplay}
         </p>
       </a>
@@ -76,15 +78,15 @@ import { CONTACTO } from '../../config';
       <!-- Correo electrónico -->
       <a
         href={CONTACTO.emailHref}
-        class="group relative flex flex-col justify-between overflow-hidden rounded-[12px] border border-border bg-surface p-7 transition-colors hover:border-accent sm:p-8"
+        class="group relative flex flex-col items-center justify-between overflow-hidden rounded-[12px] border border-border bg-surface p-6 text-center transition-colors hover:border-accent sm:p-8 md:items-stretch md:text-left"
       >
         <div
           aria-hidden="true"
           class="absolute inset-x-0 top-0 h-1 bg-[#3d29cc]"
         ></div>
 
-        <div>
-          <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-col items-center md:block">
+          <div class="flex w-full items-start justify-center gap-3 md:justify-between">
             <span
               aria-hidden="true"
               class="inline-flex h-12 w-12 items-center justify-center rounded-[10px] border border-[#d6d0fa] bg-[#eeecfc] text-[#3d29cc]"
@@ -105,21 +107,21 @@ import { CONTACTO } from '../../config';
             </span>
             <span
               aria-hidden="true"
-              class="font-mono text-sm text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
+              class="absolute top-6 right-6 font-mono text-sm text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink md:static"
             >
               ↗
             </span>
           </div>
 
-          <h3 class="mt-5 font-display text-lg font-bold text-ink">
+          <h3 class="mt-4 font-display text-lg font-bold text-ink md:mt-5">
             Correo electrónico
           </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+          <p class="mt-1.5 max-w-xs text-sm leading-relaxed text-ink-secondary md:max-w-none">
             Ideal para consultas comerciales o técnicas detalladas.
           </p>
         </div>
 
-        <p class="mt-6 break-all font-mono text-xs font-bold text-ink group-hover:underline sm:text-sm">
+        <p class="mt-5 break-all font-mono text-xs font-bold text-ink group-hover:underline sm:text-sm md:mt-6">
           {CONTACTO.email}
         </p>
       </a>
@@ -129,7 +131,7 @@ import { CONTACTO } from '../../config';
         href={CONTACTO.instagramHref}
         target="_blank"
         rel="noopener noreferrer"
-        class="group relative flex flex-col justify-between overflow-hidden rounded-[12px] border border-border bg-surface p-7 transition-colors hover:border-[#e1306c] sm:p-8"
+        class="group relative flex flex-col items-center justify-between overflow-hidden rounded-[12px] border border-border bg-surface p-6 text-center transition-colors hover:border-[#e1306c] sm:p-8 md:items-stretch md:text-left"
       >
         <div
           aria-hidden="true"
@@ -137,8 +139,8 @@ import { CONTACTO } from '../../config';
           style="background: linear-gradient(90deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);"
         ></div>
 
-        <div>
-          <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-col items-center md:block">
+          <div class="flex w-full items-start justify-center gap-3 md:justify-between">
             <span
               aria-hidden="true"
               class="inline-flex h-12 w-12 items-center justify-center rounded-[10px] border border-[#f5c2d7] bg-[#fdf0f6] text-[#c12767]"
@@ -160,21 +162,21 @@ import { CONTACTO } from '../../config';
             </span>
             <span
               aria-hidden="true"
-              class="font-mono text-sm text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
+              class="absolute top-6 right-6 font-mono text-sm text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink md:static"
             >
               ↗
             </span>
           </div>
 
-          <h3 class="mt-5 font-display text-lg font-bold text-ink">
+          <h3 class="mt-4 font-display text-lg font-bold text-ink md:mt-5">
             Instagram
           </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+          <p class="mt-1.5 max-w-xs text-sm leading-relaxed text-ink-secondary md:max-w-none">
             Seguinos para novedades y actualizaciones de Versori.
           </p>
         </div>
 
-        <p class="mt-6 font-mono text-xs font-bold text-ink group-hover:underline sm:text-sm">
+        <p class="mt-5 font-mono text-xs font-bold text-ink group-hover:underline sm:text-sm md:mt-6">
           {CONTACTO.instagramDisplay}
         </p>
       </a>

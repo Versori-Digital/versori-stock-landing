@@ -1,4 +1,5 @@
 ---
+import { CONTACTO } from '../../config';
 import Lockup from '../marca/Lockup.astro';
 
 const ENLACES = [
@@ -11,7 +12,7 @@ const ENLACES = [
 ---
 
 <header
-  class="sticky top-0 z-40 border-b border-border bg-page/90 backdrop-blur-md"
+  class="sticky top-0 z-50 border-b border-border bg-page/92 backdrop-blur-md"
 >
   <div
     class="flex w-full items-center justify-between gap-4 px-4 py-3 sm:px-8 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-10"
@@ -19,6 +20,7 @@ const ENLACES = [
     <a
       href="/"
       aria-label="Versori Stock — Inicio"
+      data-cerrar-menu
       class="inline-flex items-center justify-self-start rounded-[4px] py-0.5"
     >
       <Lockup altura={20} />
@@ -93,42 +95,214 @@ const ENLACES = [
         Descargar
       </a>
 
-      <details class="relative md:hidden">
-        <summary
-          aria-label="Abrir menú de navegación"
-          class="inline-flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-[6px] border border-border bg-surface text-ink-secondary hover:text-ink"
+      <!-- Botón hamburguesa / cerrar (solo móvil) -->
+      <button
+        id="btn-menu-movil"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="menu-movil-overlay"
+        class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border border-border bg-surface text-ink transition-colors hover:border-border-strong md:hidden"
+      >
+        <svg
+          data-icono-abrir
+          aria-hidden="true"
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
         >
-          <svg
-            aria-hidden="true"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </summary>
-        <nav
-          aria-label="Navegación móvil"
-          class="absolute right-0 mt-2 w-48 rounded-[8px] border border-border bg-surface p-1.5"
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <svg
+          data-icono-cerrar
+          aria-hidden="true"
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          class="hidden"
         >
-          {
-            ENLACES.map((enlace) => (
-              <a
-                href={enlace.href}
-                class="block rounded-[4px] px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-sunken hover:text-ink"
-              >
-                {enlace.label}
-              </a>
-            ))
-          }
-        </nav>
-      </details>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
     </div>
   </div>
 </header>
+
+<!-- Menú móvil a pantalla completa (estilo Versori Reservas, adaptado a Versori Stock) -->
+<div
+  id="menu-movil-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menú principal"
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-0 z-40 flex flex-col justify-center bg-page px-6 pt-14 opacity-0 transition-opacity duration-200 md:hidden"
+>
+  <nav
+    aria-label="Navegación móvil"
+    class="mx-auto flex w-full max-w-xs flex-col items-center gap-5 text-center"
+  >
+    {
+      ENLACES.map((enlace) => (
+        <a
+          href={enlace.href}
+          data-cerrar-menu
+          class="font-display text-2xl font-bold tracking-tight text-ink-secondary transition-colors hover:text-ink"
+        >
+          {enlace.label}
+        </a>
+      ))
+    }
+
+    <div class="my-2 h-px w-full bg-border"></div>
+
+    <!-- Accesos directos a redes y contacto -->
+    <div class="flex items-center justify-center gap-4">
+      <a
+        href={CONTACTO.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp Versori"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink-secondary transition-colors hover:border-[#25d366] hover:text-ink"
+      >
+        <svg
+          aria-hidden="true"
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+        </svg>
+      </a>
+
+      <a
+        href={CONTACTO.emailHref}
+        aria-label="Correo electrónico Versori"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink-secondary transition-colors hover:border-accent hover:text-ink"
+      >
+        <svg
+          aria-hidden="true"
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+      </a>
+
+      <a
+        href={CONTACTO.instagramHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram Versori"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink-secondary transition-colors hover:border-[#e1306c] hover:text-ink"
+      >
+        <svg
+          aria-hidden="true"
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+    </div>
+
+    <a
+      href="/#descargas"
+      data-cerrar-menu
+      class="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-signal px-6 text-base font-bold text-signal-ink transition-colors hover:bg-signal-hover"
+    >
+      <svg
+        aria-hidden="true"
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      <span>Descargar Versori Stock</span>
+    </a>
+  </nav>
+</div>
+
+<script>
+  const btn = document.getElementById('btn-menu-movil');
+  const overlay = document.getElementById('menu-movil-overlay');
+  const iconoAbrir = btn?.querySelector('[data-icono-abrir]');
+  const iconoCerrar = btn?.querySelector('[data-icono-cerrar]');
+
+  let abierto = false;
+
+  function fijarMenu(estado: boolean) {
+    abierto = estado;
+    if (!btn || !overlay) return;
+    btn.setAttribute('aria-expanded', String(estado));
+    btn.setAttribute(
+      'aria-label',
+      estado ? 'Cerrar menú de navegación' : 'Abrir menú de navegación',
+    );
+    overlay.setAttribute('aria-hidden', String(!estado));
+    overlay.classList.toggle('opacity-100', estado);
+    overlay.classList.toggle('pointer-events-auto', estado);
+    overlay.classList.toggle('opacity-0', !estado);
+    overlay.classList.toggle('pointer-events-none', !estado);
+    iconoAbrir?.classList.toggle('hidden', estado);
+    iconoCerrar?.classList.toggle('hidden', !estado);
+    document.body.style.overflow = estado ? 'hidden' : '';
+  }
+
+  btn?.addEventListener('click', () => fijarMenu(!abierto));
+
+  document.querySelectorAll('[data-cerrar-menu]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (abierto) fijarMenu(false);
+    });
+  });
+
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && abierto) {
+      fijarMenu(false);
+      btn?.focus();
+    }
+  });
+
+  window.matchMedia('(min-width: 768px)').addEventListener('change', (ev) => {
+    if (ev.matches && abierto) fijarMenu(false);
+  });
+</script>

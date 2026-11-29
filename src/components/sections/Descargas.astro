@@ -4,10 +4,10 @@
 <!-- Banda de alto contraste en Tinta (#0D0B1A) con contraste claro/oscuro entre plataformas -->
 <section
   id="descargas"
-  class="bg-grilla-tinta scroll-mt-16 border-b border-[#26233d] bg-[#0d0b1a] py-20 text-[#f6f4ef] sm:py-28 lg:py-32"
+  class="bg-grilla-tinta scroll-mt-16 border-b border-[#26233d] bg-[#0d0b1a] py-16 text-[#f6f4ef] sm:py-28 lg:py-32"
 >
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
       <div>
         <p class="font-mono text-xs font-semibold tracking-wider text-[#ffc21a] uppercase">
           Descargas
@@ -23,22 +23,21 @@
     </div>
 
     <!-- Dos plataformas con identidad visual bien diferenciada -->
-    <div class="mt-12 grid gap-6 sm:mt-14 lg:grid-cols-2 lg:gap-7">
+    <div class="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-2 lg:gap-7">
       <!-- WINDOWS (Estable — panel Papel luminoso de alto impacto) -->
       <article
         id="descargas-windows"
         data-tarjeta-plataforma="windows"
-        class="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[12px] border border-[#dedad0] bg-[#f6f4ef] p-7 text-[#0d0b1a] transition-shadow sm:p-10"
+        class="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[12px] border border-[#dedad0] bg-[#f6f4ef] p-6 text-[#0d0b1a] transition-shadow sm:p-10"
       >
-        <!-- Filete superior de acento Windows -->
         <div
           aria-hidden="true"
           class="absolute inset-x-0 top-0 h-1 bg-[#0078d4]"
         ></div>
 
         <div>
-          <div class="flex items-start justify-between gap-4">
-            <div class="flex items-center gap-4">
+          <div class="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:text-left">
+            <div class="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-4">
               <div
                 aria-hidden="true"
                 class="flex h-14 w-14 shrink-0 items-center justify-center rounded-[10px] border border-[#c7e0f4] bg-[#e5f1fb] text-[#0067b8]"
@@ -57,7 +56,7 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-end gap-1.5">
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:justify-end">
               <span
                 data-badge-sistema="windows"
                 hidden
@@ -79,13 +78,13 @@
             </div>
           </div>
 
-          <p class="mt-6 text-sm leading-relaxed text-[#3f3c54] sm:text-[15px]">
+          <p class="mt-5 text-center text-sm leading-relaxed text-[#3f3c54] sm:mt-6 sm:text-left sm:text-[15px]">
             Instalador estándar <code class="rounded-[4px] bg-[#e9e6de] px-1.5 py-0.5 font-mono text-xs font-semibold text-[#0d0b1a]">.exe</code>{' '}
             listo para abrir y empezar a vender. No requiere instalar programas
             adicionales.
           </p>
 
-          <div class="mt-7">
+          <div class="mt-6 sm:mt-7">
             <a
               href="#descargas"
               data-descarga="windows-exe"
@@ -113,7 +112,7 @@
 
         <!-- Aviso SmartScreen -->
         <div
-          class="mt-8 rounded-[8px] border border-[#e7ce85] bg-[#fff5d6] p-4 text-xs leading-relaxed text-[#3f3c54] sm:text-[13px]"
+          class="mt-6 rounded-[8px] border border-[#e7ce85] bg-[#fff5d6] p-4 text-left text-xs leading-relaxed text-[#3f3c54] sm:mt-8 sm:text-[13px]"
         >
           <p class="font-mono text-[11px] font-bold text-[#8a5100] uppercase">
             Aviso al instalar en Windows
@@ -130,23 +129,21 @@
       <article
         id="descargas-linux"
         data-tarjeta-plataforma="linux"
-        class="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[12px] border border-[#2f2b4f] bg-[#16142b] p-7 text-[#f6f4ef] transition-shadow sm:p-10"
+        class="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[12px] border border-[#2f2b4f] bg-[#16142b] p-6 text-[#f6f4ef] transition-shadow sm:p-10"
         style="background-image: radial-gradient(circle at 92% 8%, rgb(61 41 204 / 22%), transparent 48%);"
       >
-        <!-- Filete superior de acento Linux / Eléctrico -->
         <div
           aria-hidden="true"
           class="absolute inset-x-0 top-0 h-1 bg-[#8b7cf6]"
         ></div>
 
         <div>
-          <div class="flex items-start justify-between gap-4">
-            <div class="flex items-center gap-4">
+          <div class="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:text-left">
+            <div class="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-4">
               <div
                 aria-hidden="true"
                 class="flex h-14 w-14 shrink-0 items-center justify-center rounded-[10px] border border-[#3a3566] bg-[#221e42] text-[#f6f4ef]"
               >
-                <!-- Pingüino Tux geométrico reconocible -->
                 <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
                   <path
                     d="M16 3.5c-4.1 0-6.6 3.1-6.6 7.4 0 2 .4 3.5-.7 5.5-1.3 2.4-2.2 4.3-2.2 6.5 0 2.7 1.4 4.5 3.6 5.2h11.8c2.2-.7 3.6-2.5 3.6-5.2 0-2.2-.9-4.1-2.2-6.5-1.1-2-.7-3.5-.7-5.5 0-4.3-2.5-7.4-6.6-7.4Z"
@@ -179,7 +176,7 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-end gap-1.5">
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:justify-end">
               <span
                 data-badge-sistema="linux"
                 hidden
@@ -201,14 +198,14 @@
             </div>
           </div>
 
-          <p class="mt-6 text-sm leading-relaxed text-[#c4c1d4] sm:text-[15px]">
+          <p class="mt-5 text-center text-sm leading-relaxed text-[#c4c1d4] sm:mt-6 sm:text-left sm:text-[15px]">
             Elegí <strong class="font-semibold text-[#f6f4ef]">AppImage</strong>{' '}
             (se le da permiso de ejecución y se abre) o paquete{' '}
             <strong class="font-semibold text-[#f6f4ef]">.deb</strong> para
             Debian y Ubuntu.
           </p>
 
-          <div class="mt-7 grid gap-3 sm:grid-cols-2">
+          <div class="mt-6 grid gap-3 sm:mt-7 sm:grid-cols-2">
             <a
               href="#descargas"
               data-descarga="linux-appimage"
@@ -257,7 +254,7 @@
           </div>
 
           <!-- Bloque terminal .deb -->
-          <div class="mt-6 rounded-[8px] border border-[#2c284c] bg-[#0d0b1a] p-4">
+          <div class="mt-5 rounded-[8px] border border-[#2c284c] bg-[#0d0b1a] p-4 text-left sm:mt-6">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-[11px] text-[#9894ad]">
                 Instalación del paquete .deb
@@ -276,7 +273,7 @@
           </div>
         </div>
 
-        <p class="mt-7 text-xs leading-relaxed text-[#a8a4bc]">
+        <p class="mt-6 text-center text-xs leading-relaxed text-[#a8a4bc] sm:mt-7 sm:text-left">
           Requiere llavero del sistema (<code class="font-mono text-[#e2dff0]">gnome-keyring</code>{' '}
           o <code class="font-mono text-[#e2dff0]">KWallet</code>) para cifrar
           credenciales locales.
@@ -286,7 +283,7 @@
 
     <!-- Franja inferior de requisitos y actualizaciones -->
     <div
-      class="mt-6 grid gap-4 rounded-[10px] border border-[#26233d] bg-[#131126] px-6 py-5 text-xs text-[#c4c1d4] sm:grid-cols-2 sm:px-8 sm:text-[13px]"
+      class="mt-6 grid gap-4 rounded-[10px] border border-[#26233d] bg-[#131126] px-5 py-5 text-xs text-[#c4c1d4] sm:grid-cols-2 sm:px-8 sm:text-[13px]"
     >
       <div class="flex items-start gap-3">
         <span
