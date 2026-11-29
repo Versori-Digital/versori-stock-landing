@@ -32,10 +32,12 @@ La salida estática queda en `dist/`.
 
 ## Configuración para Cloudflare Pages y R2
 
-- **Cloudflare Pages:**
-  - Framework preset: `Astro`
-  - Build command: `npm run build`
-  - Build output directory: `dist`
+- **Cloudflare Pages (vía GitHub Actions, `.github/workflows/deploy.yml`):**
+  - Nombre del proyecto en Pages: `versori-stock` (`https://versori-stock.pages.dev`)
+  - Secrets del repo en GitHub (`Settings → Secrets and variables → Actions`):
+    - `CLOUDFLARE_API_TOKEN` (permiso `Account · Cloudflare Pages · Edit`)
+    - `CLOUDFLARE_ACCOUNT_ID`
+  - Cada `push` a `main` corre `npm test`, `npm run build` (Node 24 vía `.nvmrc`) y publica `dist/`.
 - **CORS del bucket R2 (`versori-stock-releases` → Settings → CORS policy):**
   Permitir `GET` desde `https://versori-stock.pages.dev` (y `http://localhost:4321` para pruebas locales):
 
