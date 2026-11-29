@@ -61,22 +61,16 @@ const ogImageUrl = new URL('/og-image.png', SITIO.url).toString();
       crossorigin
     />
 
-    <!-- Aplica el tema antes del primer pintado para evitar parpadeo claro/oscuro. -->
+    <!-- Aplica el tema antes del primer pintado (claro por defecto, salvo elección guardada). -->
     <script is:inline>
       (() => {
         const CLAVE = 'versori-landing.tema';
-        let tema = null;
+        let tema = 'claro';
         try {
-          const guardado = localStorage.getItem(CLAVE);
-          if (guardado === 'claro' || guardado === 'oscuro') {
-            tema = guardado;
+          if (localStorage.getItem(CLAVE) === 'oscuro') {
+            tema = 'oscuro';
           }
         } catch {}
-        if (!tema) {
-          tema = window.matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'oscuro'
-            : 'claro';
-        }
         document.documentElement.dataset.tema = tema;
       })();
     </script>

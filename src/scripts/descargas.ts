@@ -38,18 +38,6 @@ function inicializarTema(): void {
       document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
     aplicarTema(siguiente, true);
   });
-
-  // Si el usuario no eligió tema manual, acompañar los cambios del sistema.
-  const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  mq.addEventListener('change', (ev) => {
-    try {
-      const guardado = localStorage.getItem(CLAVE_TEMA);
-      if (guardado === 'claro' || guardado === 'oscuro') return;
-    } catch {
-      // Continuar con preferencia del sistema.
-    }
-    aplicarTema(ev.matches ? 'oscuro' : 'claro', false);
-  });
 }
 
 function inicializarGaleria(): void {
@@ -66,8 +54,8 @@ function inicializarGaleria(): void {
       const activo = tab.dataset.tabCaptura === id;
       tab.setAttribute('aria-selected', String(activo));
       tab.tabIndex = activo ? 0 : -1;
-      tab.classList.toggle('bg-brand-electrico', activo);
-      tab.classList.toggle('text-white', activo);
+      tab.classList.toggle('bg-ink', activo);
+      tab.classList.toggle('text-page', activo);
       tab.classList.toggle('text-ink-secondary', !activo);
       if (activo && moverFoco) tab.focus();
     }
@@ -148,12 +136,11 @@ function destacarPlataforma(plataforma: PlataformaDetectada): void {
   );
   if (badge) badge.hidden = false;
 
-  const tarjeta = document.querySelector<HTMLElement>(
+  const columna = document.querySelector<HTMLElement>(
     `[data-tarjeta-plataforma="${plataforma}"]`,
   );
-  if (tarjeta) {
-    tarjeta.classList.remove('border-border');
-    tarjeta.classList.add('border-accent');
+  if (columna) {
+    columna.classList.add('bg-[#141226]/80');
   }
 }
 
@@ -228,7 +215,7 @@ function aplicarDescargas(
     if (enlaces.windows.disponible && enlaces.windows.exeUrl) {
       configurarBoton(
         btnHero,
-        `Descargar para Windows (v${enlaces.windows.version})`,
+        'Descargar para Windows',
         enlaces.windows.exeUrl,
       );
       if (metaHero) {
@@ -244,7 +231,7 @@ function aplicarDescargas(
     if (enlaces.linux.disponible) {
       configurarBoton(
         btnHero,
-        `Descargar para Linux beta (v${enlaces.linux.version})`,
+        'Descargar para Linux',
         '#descargas-linux',
       );
       if (metaHero) {

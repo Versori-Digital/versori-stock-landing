@@ -3,92 +3,45 @@ import { CONTACTO, SITIO } from '../../config';
 import Lockup from '../marca/Lockup.astro';
 ---
 
-<footer class="border-t border-border bg-surface">
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+<footer>
+  <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8">
     <div
-      class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between"
+      class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between"
     >
-      <div class="max-w-sm space-y-3">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
         <a href="/" aria-label="Versori Stock — Inicio" class="inline-block">
-          <Lockup altura={20} />
+          <Lockup altura={19} />
         </a>
-        <p class="text-sm text-ink-secondary">
+        <span class="hidden h-4 w-px bg-border sm:inline-block"></span>
+        <p class="text-xs text-ink-muted">
           {SITIO.eslogan}.
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-x-10 gap-y-6 text-sm">
-        <div class="space-y-2">
-          <p class="font-mono text-xs font-semibold tracking-wider text-ink-muted uppercase">
-            Producto
-          </p>
-          <ul class="space-y-1.5">
-            <li>
-              <a href="/#por-que" class="text-ink-secondary hover:text-ink">
-                Por qué Versori Stock
-              </a>
-            </li>
-            <li>
-              <a href="/#funciones" class="text-ink-secondary hover:text-ink">
-                Funciones
-              </a>
-            </li>
-            <li>
-              <a href="/#descargas" class="text-ink-secondary hover:text-ink">
-                Descargas
-              </a>
-            </li>
-            <li>
-              <a href="/#preguntas" class="text-ink-secondary hover:text-ink">
-                Preguntas frecuentes
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="space-y-2">
-          <p class="font-mono text-xs font-semibold tracking-wider text-ink-muted uppercase">
-            Contacto
-          </p>
-          <ul class="space-y-1.5">
-            <li>
-              <a
-                href={CONTACTO.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-ink-secondary hover:text-ink"
-              >
-                WhatsApp: {CONTACTO.whatsappDisplay}
-              </a>
-            </li>
-            <li>
-              <a
-                href={CONTACTO.emailHref}
-                class="text-ink-secondary hover:text-ink"
-              >
-                {CONTACTO.email}
-              </a>
-            </li>
-            <li>
-              <a
-                href={CONTACTO.instagramHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-ink-secondary hover:text-ink"
-              >
-                Instagram: {CONTACTO.instagramDisplay}
-              </a>
-            </li>
-          </ul>
-        </div>
+      <div
+        class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-ink-secondary"
+      >
+        <a href={CONTACTO.emailHref} class="hover:text-ink">
+          {CONTACTO.email}
+        </a>
+        <a
+          href={CONTACTO.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-ink"
+        >
+          WhatsApp
+        </a>
+        <a
+          href={CONTACTO.instagramHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-ink"
+        >
+          {CONTACTO.instagramDisplay}
+        </a>
+        <span class="text-ink-muted">© Versori</span>
       </div>
-    </div>
-
-    <div
-      class="mt-8 flex flex-col gap-2 border-t border-border-subtle pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between"
-    >
-      <p>© Versori</p>
-      <p class="font-mono">Windows 10/11 · Linux (beta)</p>
     </div>
   </div>
 </footer>
