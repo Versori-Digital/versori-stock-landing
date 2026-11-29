@@ -1,0 +1,134 @@
+---
+import Lockup from '../marca/Lockup.astro';
+
+const ENLACES = [
+  { href: '/#por-que', label: 'Por qué' },
+  { href: '/#funciones', label: 'Funciones' },
+  { href: '/#descargas', label: 'Descargas' },
+  { href: '/#preguntas', label: 'Preguntas' },
+  { href: '/#contacto', label: 'Contacto' },
+] as const;
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-border bg-page/92 backdrop-blur-md"
+>
+  <div
+    class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6"
+  >
+    <a
+      href="/"
+      aria-label="Versori Stock — Inicio"
+      class="inline-flex items-center rounded-[6px] py-0.5"
+    >
+      <Lockup altura={21} />
+    </a>
+
+    <nav aria-label="Principal" class="hidden items-center gap-6 md:flex">
+      {
+        ENLACES.map((enlace) => (
+          <a
+            href={enlace.href}
+            class="text-sm font-medium text-ink-secondary transition-colors hover:text-ink"
+          >
+            {enlace.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="btn-tema"
+        type="button"
+        aria-label="Cambiar a modo oscuro"
+        title="Cambiar tema"
+        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] border border-border bg-surface text-ink-secondary transition-colors hover:border-border-strong hover:text-ink"
+      >
+        <!-- Luna (se muestra en claro para pasar a oscuro) -->
+        <svg
+          aria-hidden="true"
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="solo-claro"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+        <!-- Sol (se muestra en oscuro para pasar a claro) -->
+        <svg
+          aria-hidden="true"
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="solo-oscuro"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+      </button>
+
+      <a
+        href="/#descargas"
+        class="hidden h-9 items-center justify-center rounded-[6px] bg-brand-electrico px-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-indigo sm:inline-flex"
+      >
+        Descargar
+      </a>
+
+      <!-- Menú móvil nativo sin JS extra -->
+      <details class="relative md:hidden">
+        <summary
+          aria-label="Abrir menú de navegación"
+          class="inline-flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-[6px] border border-border bg-surface text-ink-secondary hover:text-ink"
+        >
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </summary>
+        <nav
+          aria-label="Navegación móvil"
+          class="absolute right-0 mt-2 w-52 rounded-[10px] border border-border bg-surface p-2"
+        >
+          {
+            ENLACES.map((enlace) => (
+              <a
+                href={enlace.href}
+                class="block rounded-[6px] px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-sunken hover:text-ink"
+              >
+                {enlace.label}
+              </a>
+            ))
+          }
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

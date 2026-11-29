@@ -1,43 +1,59 @@
-# Astro Starter Kit: Minimal
+# Versori Stock — Landing
 
-```sh
-npm create astro@latest -- --template minimal
+Sitio público y página de descargas de **Versori Stock**, construido con **Astro** y **Tailwind CSS v4** como sitio estático para **Cloudflare Pages**.
+
+## Desarrollo local
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Abre en `http://localhost:4321`.
 
-## 🚀 Project Structure
+### Probar botones de descarga en local sin tocar R2
 
-Inside of your Astro project, you'll see the following folders and files:
+Mientras el bucket R2 no tenga una versión publicada (o para probar versiones sin pegarle a producción), creá un `.env` local copiando `.env.example` y activando:
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```env
+PUBLIC_DESCARGAS_MANIFEST=/descargas.dev.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Sin esa variable, la página consulta `${URL_DESCARGAS}descargas.json` y muestra `"Próximamente"` si el archivo todavía no existe o falta alguna plataforma.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Build de producción
 
-Any static assets, like images, can be placed in the `public/` directory.
+```bash
+npm run build
+npm run preview
+```
 
-## 🧞 Commands
+La salida estática queda en `dist/`.
 
-All commands are run from the root of the project, from a terminal:
+## Configuración para Cloudflare Pages y R2
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- **Cloudflare Pages:**
+  - Framework preset: `Astro`
+  - Build command: `npm run build`
+  - Build output directory: `dist`
+- **CORS del bucket R2 (`versori-stock-releases` → Settings → CORS policy):**
+  Permitir `GET` desde `https://versori-stock.pages.dev` (y `http://localhost:4321` para pruebas locales):
 
-## 👀 Want to learn more?
+  ```json
+  [
+    {
+      "AllowedOrigins": [
+        "https://versori-stock.pages.dev",
+        "http://localhost:4321"
+      ],
+      "AllowedMethods": ["GET", "HEAD"],
+      "AllowedHeaders": ["*"],
+      "MaxAgeSeconds": 3600
+    }
+  ]
+  ```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Al conectar dominio propio:**
+  1. En Cloudflare Pages → Custom domains, agregar el dominio.
+  2. En `src/config.ts`, cambiar `URL_DESCARGAS` a `https://descargas.<dominio>/` y `SITIO.url` (también `site` en `astro.config.mjs`).
+  3. Actualizar `homepage` del `.deb` en `apps/desktop/package.json` del monorepo `versori-stock`.

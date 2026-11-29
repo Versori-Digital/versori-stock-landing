@@ -1,0 +1,49 @@
+---
+import { ISOTIPO_CELDAS } from '../../lib/marca';
+
+interface Props {
+  size?: number;
+  fondo?: 'electrico' | 'tinta';
+  titulo?: string;
+  class?: string;
+}
+
+const { size = 32, fondo = 'electrico', titulo, class: className = '' } = Astro.props;
+
+const COLOR_FONDO = {
+  electrico: '#3d29cc',
+  tinta: '#0d0b1a',
+} as const;
+
+const celda = 12;
+const paso = 16;
+const margenX = 28;
+const margenY = 12;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 100 100"
+  role={titulo ? 'img' : undefined}
+  aria-label={titulo}
+  aria-hidden={titulo ? undefined : 'true'}
+  class={`shrink-0 ${className}`}
+>
+  <rect width="100" height="100" rx="16" fill={COLOR_FONDO[fondo]} />
+  {
+    ISOTIPO_CELDAS.map(([col, fila], i) => {
+      const ultima = i === ISOTIPO_CELDAS.length - 1;
+      return (
+        <rect
+          x={margenX + col * paso}
+          y={margenY + fila * paso}
+          width={celda}
+          height={celda}
+          rx="2"
+          fill={ultima ? '#ffc21a' : '#f6f4ef'}
+        />
+      );
+    })
+  }
+</svg>
