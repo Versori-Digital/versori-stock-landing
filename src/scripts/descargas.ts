@@ -136,11 +136,14 @@ function destacarPlataforma(plataforma: PlataformaDetectada): void {
   );
   if (badge) badge.hidden = false;
 
-  const columna = document.querySelector<HTMLElement>(
+  const tarjeta = document.querySelector<HTMLElement>(
     `[data-tarjeta-plataforma="${plataforma}"]`,
   );
-  if (columna) {
-    columna.classList.add('bg-[#141226]/80');
+  if (tarjeta) {
+    tarjeta.classList.add(
+      'ring-2',
+      plataforma === 'windows' ? 'ring-[#0078d4]' : 'ring-[#8b7cf6]',
+    );
   }
 }
 
@@ -186,7 +189,7 @@ function aplicarDescargas(
   }
 
   if (enlaces.linux.disponible && enlaces.linux.debUrl) {
-    configurarBoton(btnDeb, 'Descargar paquete .deb', enlaces.linux.debUrl);
+    configurarBoton(btnDeb, 'Descargar .deb', enlaces.linux.debUrl);
     if (debComando && enlaces.linux.debNombre) {
       debComando.textContent = `sudo apt install ./${enlaces.linux.debNombre}`;
     }

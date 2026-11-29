@@ -1,7 +1,7 @@
 ---
 ---
 
-<!-- Banda de alto contraste en Tinta (#0D0B1A) para el bloque de descargas -->
+<!-- Banda de alto contraste en Tinta (#0D0B1A) con contraste claro/oscuro entre plataformas -->
 <section
   id="descargas"
   class="bg-grilla-tinta scroll-mt-16 border-b border-[#26233d] bg-[#0d0b1a] py-20 text-[#f6f4ef] sm:py-28 lg:py-32"
@@ -17,230 +17,327 @@
         </h2>
       </div>
       <p class="max-w-sm text-sm leading-relaxed text-[#b3b0c2]">
-        Elegí el instalador para tu sistema. Ambas versiones se actualizan
-        solas al cerrar la aplicación.
+        Elegí tu sistema operativo. Ambas versiones se actualizan solas al
+        cerrar la aplicación.
       </p>
     </div>
 
-    <div
-      class="mt-12 overflow-hidden rounded-[12px] border border-[#26233d] bg-[#110f22] sm:mt-14"
-    >
-      <div class="grid lg:grid-cols-2 lg:divide-x lg:divide-[#26233d]">
-        <!-- Columna Windows -->
+    <!-- Dos plataformas con identidad visual bien diferenciada -->
+    <div class="mt-12 grid gap-6 sm:mt-14 lg:grid-cols-2 lg:gap-7">
+      <!-- WINDOWS (Estable — panel Papel luminoso de alto impacto) -->
+      <article
+        id="descargas-windows"
+        data-tarjeta-plataforma="windows"
+        class="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[12px] border border-[#dedad0] bg-[#f6f4ef] p-7 text-[#0d0b1a] transition-shadow sm:p-10"
+      >
+        <!-- Filete superior de acento Windows -->
         <div
-          id="descargas-windows"
-          data-tarjeta-plataforma="windows"
-          class="flex min-w-0 flex-col justify-between p-7 transition-colors sm:p-11"
-        >
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <svg
-                  aria-hidden="true"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  class="text-[#f6f4ef]"
-                >
+          aria-hidden="true"
+          class="absolute inset-x-0 top-0 h-1 bg-[#0078d4]"
+        ></div>
+
+        <div>
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div
+                aria-hidden="true"
+                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-[10px] border border-[#c7e0f4] bg-[#e5f1fb] text-[#0067b8]"
+              >
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M2 3.5 11 2.2v9.1H2V3.5Zm10-1.4L22 .7v10.6H12V2.1ZM2 12.7h9v9.1l-9-1.3v-7.8Zm10 0h10v10.6l-10-1.4v-9.2Z"></path>
                 </svg>
-                <div>
-                  <h3 class="font-display text-xl font-bold text-[#f6f4ef]">
-                    Windows
-                  </h3>
-                  <p class="font-mono text-xs text-[#9894ad]">
-                    Windows 10 / 11 · 64 bits
-                  </p>
-                </div>
               </div>
-
-              <div class="flex items-center gap-2">
-                <span
-                  data-badge-sistema="windows"
-                  hidden
-                  class="rounded-[4px] bg-[#8b7cf6]/20 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#c4bcff]"
-                >
-                  Tu sistema
-                </span>
-                <span
-                  class="rounded-[4px] bg-[#3ddc84]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#3ddc84]"
-                >
-                  Estable
-                </span>
-                <span
-                  data-version="windows"
-                  hidden
-                  class="rounded-[4px] border border-[#2e2b4a] bg-[#17152a] px-2 py-0.5 font-mono text-[11px] text-[#c4c1d4]"
-                >
-                </span>
+              <div>
+                <h3 class="font-display text-2xl font-extrabold tracking-tight text-[#0d0b1a] sm:text-[1.7rem]">
+                  Windows
+                </h3>
+                <p class="mt-0.5 font-mono text-xs font-medium text-[#5c5870]">
+                  Windows 10 / 11 · 64 bits
+                </p>
               </div>
             </div>
 
-            <p class="mt-5 text-sm leading-relaxed text-[#b3b0c2]">
-              Instalador <code class="font-mono text-xs text-[#f6f4ef]">.exe</code>{' '}
-              listo para usar. No requiere dependencias previas.
-            </p>
-
-            <div class="mt-7">
-              <a
-                href="#descargas"
-                data-descarga="windows-exe"
-                class="btn-descarga inline-flex h-11 w-full items-center justify-center gap-2 rounded-[6px] bg-[#ffc21a] px-5 text-sm font-bold text-[#0d0b1a] transition-colors hover:bg-[#ffd04d] sm:w-auto"
+            <div class="flex flex-wrap items-center justify-end gap-1.5">
+              <span
+                data-badge-sistema="windows"
+                hidden
+                class="rounded-[4px] bg-[#eeecfc] px-2 py-0.5 font-mono text-[11px] font-bold text-[#3d29cc]"
               >
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                <span data-label>Descargar</span>
-              </a>
+                Tu sistema
+              </span>
+              <span
+                class="rounded-[4px] bg-[#dff3e7] px-2 py-0.5 font-mono text-[11px] font-bold text-[#166534]"
+              >
+                Estable
+              </span>
+              <span
+                data-version="windows"
+                hidden
+                class="rounded-[4px] border border-[#d6d2c7] bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-[#3f3c54]"
+              >
+              </span>
             </div>
           </div>
 
-          <!-- Aviso SmartScreen -->
-          <div
-            class="mt-9 border-l-2 border-[#ffc21a] bg-[#17152a] px-4 py-3.5 text-xs leading-relaxed text-[#c4c1d4] sm:text-[13px]"
-          >
-            <p class="font-mono text-[11px] font-semibold text-[#ffc21a] uppercase">
-              Aviso al instalar
-            </p>
-            <p class="mt-1.5">
-              Windows puede mostrar <em class="italic text-[#f6f4ef]">Windows protegió su PC</em>:
-              tocá <strong class="font-semibold text-[#f6f4ef]">Más información → Ejecutar de todas formas</strong>.
-              Pasa porque el instalador todavía no está firmado.
-            </p>
+          <p class="mt-6 text-sm leading-relaxed text-[#3f3c54] sm:text-[15px]">
+            Instalador estándar <code class="rounded-[4px] bg-[#e9e6de] px-1.5 py-0.5 font-mono text-xs font-semibold text-[#0d0b1a]">.exe</code>{' '}
+            listo para abrir y empezar a vender. No requiere instalar programas
+            adicionales.
+          </p>
+
+          <div class="mt-7">
+            <a
+              href="#descargas"
+              data-descarga="windows-exe"
+              class="btn-descarga inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-[6px] bg-[#ffc21a] px-5 text-sm font-bold text-[#0d0b1a] transition-colors hover:bg-[#f0b30d] sm:text-[15px]"
+            >
+              <svg
+                aria-hidden="true"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-label>Descargar</span>
+            </a>
           </div>
         </div>
 
-        <!-- Columna Linux beta -->
+        <!-- Aviso SmartScreen -->
         <div
-          id="descargas-linux"
-          data-tarjeta-plataforma="linux"
-          class="flex min-w-0 flex-col justify-between border-t border-[#26233d] p-7 transition-colors sm:p-11 lg:border-t-0"
+          class="mt-8 rounded-[8px] border border-[#e7ce85] bg-[#fff5d6] p-4 text-xs leading-relaxed text-[#3f3c54] sm:text-[13px]"
         >
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <svg
-                  aria-hidden="true"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="text-[#f6f4ef]"
-                >
-                  <polyline points="4 17 10 11 4 5"></polyline>
-                  <line x1="12" y1="19" x2="20" y2="19"></line>
-                </svg>
-                <div>
-                  <h3 class="font-display text-xl font-bold text-[#f6f4ef]">
-                    Linux
-                  </h3>
-                  <p class="font-mono text-xs text-[#9894ad]">x86_64 · 64 bits</p>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-2">
-                <span
-                  data-badge-sistema="linux"
-                  hidden
-                  class="rounded-[4px] bg-[#8b7cf6]/20 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#c4bcff]"
-                >
-                  Tu sistema
-                </span>
-                <span
-                  class="rounded-[4px] border border-[#ffb020]/35 bg-[#ffb020]/12 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#ffb020]"
-                >
-                  Beta
-                </span>
-                <span
-                  data-version="linux"
-                  hidden
-                  class="rounded-[4px] border border-[#2e2b4a] bg-[#17152a] px-2 py-0.5 font-mono text-[11px] text-[#c4c1d4]"
-                >
-                </span>
-              </div>
-            </div>
-
-            <p class="mt-5 text-sm leading-relaxed text-[#b3b0c2]">
-              <strong class="font-semibold text-[#f6f4ef]">AppImage</strong> (se
-              le da permiso de ejecución y se abre) o paquete{' '}
-              <strong class="font-semibold text-[#f6f4ef]">.deb</strong> para
-              Debian y Ubuntu.
-            </p>
-
-            <div class="mt-7 flex flex-wrap gap-3">
-              <a
-                href="#descargas"
-                data-descarga="linux-appimage"
-                class="btn-descarga inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[6px] bg-[#3d29cc] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#4c37e0]"
-              >
-                <span data-label>Descargar</span>
-              </a>
-
-              <a
-                href="#descargas"
-                data-descarga="linux-deb"
-                class="btn-descarga inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[6px] border border-[#3a3659] bg-[#17152a] px-4 text-sm font-semibold text-[#f6f4ef] transition-colors hover:border-[#8b7cf6]"
-              >
-                <span data-label>Descargar</span>
-              </a>
-            </div>
-
-            <!-- Bloque terminal .deb -->
-            <div class="mt-6 rounded-[6px] border border-[#26233d] bg-[#141226] p-4">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] text-[#9894ad]">
-                  Instalación .deb
-                </span>
-                <button
-                  type="button"
-                  data-copiar-deb
-                  class="cursor-pointer rounded-[4px] border border-[#322e4f] bg-[#1d1a33] px-2 py-0.5 font-mono text-[11px] text-[#c4c1d4] transition-colors hover:border-[#8b7cf6] hover:text-white"
-                >
-                  Copiar
-                </button>
-              </div>
-              <pre
-                class="mt-2 overflow-x-auto font-mono text-xs text-[#f6f4ef]"
-              ><code data-deb-comando>sudo apt install ./versori-stock_&lt;versión&gt;_amd64.deb</code></pre>
-            </div>
-          </div>
-
-          <p class="mt-7 text-xs leading-relaxed text-[#9894ad]">
-            Requiere llavero del sistema (<code class="font-mono text-[#c4c1d4]">gnome-keyring</code>{' '}
-            o <code class="font-mono text-[#c4c1d4]">KWallet</code>) para cifrar
-            credenciales locales.
+          <p class="font-mono text-[11px] font-bold text-[#8a5100] uppercase">
+            Aviso al instalar en Windows
+          </p>
+          <p class="mt-1">
+            Windows puede mostrar <em class="italic text-[#0d0b1a]">Windows protegió su PC</em>:
+            tocá <strong class="font-semibold text-[#0d0b1a]">Más información → Ejecutar de todas formas</strong>.
+            Pasa porque el instalador todavía no está firmado.
           </p>
         </div>
-      </div>
+      </article>
 
-      <!-- Pie técnico -->
-      <div
-        class="grid gap-4 border-t border-[#26233d] px-7 py-6 text-xs text-[#b3b0c2] sm:grid-cols-2 sm:px-11"
+      <!-- LINUX (Beta — panel oscuro técnico con Tux y terminal) -->
+      <article
+        id="descargas-linux"
+        data-tarjeta-plataforma="linux"
+        class="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[12px] border border-[#2f2b4f] bg-[#16142b] p-7 text-[#f6f4ef] transition-shadow sm:p-10"
+        style="background-image: radial-gradient(circle at 92% 8%, rgb(61 41 204 / 22%), transparent 48%);"
       >
-        <p>
-          <span class="font-mono font-semibold text-[#f6f4ef]">Actualizaciones:</span>{' '}
-          Windows y Linux bajan las nuevas versiones en segundo plano y se
+        <!-- Filete superior de acento Linux / Eléctrico -->
+        <div
+          aria-hidden="true"
+          class="absolute inset-x-0 top-0 h-1 bg-[#8b7cf6]"
+        ></div>
+
+        <div>
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div
+                aria-hidden="true"
+                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-[10px] border border-[#3a3566] bg-[#221e42] text-[#f6f4ef]"
+              >
+                <!-- Pingüino Tux geométrico reconocible -->
+                <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                  <path
+                    d="M16 3.5c-4.1 0-6.6 3.1-6.6 7.4 0 2 .4 3.5-.7 5.5-1.3 2.4-2.2 4.3-2.2 6.5 0 2.7 1.4 4.5 3.6 5.2h11.8c2.2-.7 3.6-2.5 3.6-5.2 0-2.2-.9-4.1-2.2-6.5-1.1-2-.7-3.5-.7-5.5 0-4.3-2.5-7.4-6.6-7.4Z"
+                    fill="#f6f4ef"
+                    fill-opacity="0.14"
+                    stroke="#f6f4ef"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                  <ellipse cx="16" cy="20.2" rx="5.2" ry="6.2" fill="#f6f4ef" />
+                  <circle cx="13.6" cy="10.2" r="1.2" fill="#f6f4ef" />
+                  <circle cx="18.4" cy="10.2" r="1.2" fill="#f6f4ef" />
+                  <path
+                    d="M13.5 13c1.5 1.1 3.5 1.1 5 0-.8 1.9-1.7 2.6-2.5 2.6-.8 0-1.7-.7-2.5-2.6Z"
+                    fill="#ffc21a"
+                  />
+                  <path
+                    d="M9.5 27.8c-.5-1.1.8-1.9 2.5-1.9 1.6 0 2.5.8 2.5 1.9H9.5Zm8 0c0-1.1.9-1.9 2.5-1.9 1.7 0 3 .8 2.5 1.9h-5Z"
+                    fill="#ffc21a"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display text-2xl font-extrabold tracking-tight text-[#f6f4ef] sm:text-[1.7rem]">
+                  Linux
+                </h3>
+                <p class="mt-0.5 font-mono text-xs font-medium text-[#b3b0c2]">
+                  64 bits · x86_64
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-1.5">
+              <span
+                data-badge-sistema="linux"
+                hidden
+                class="rounded-[4px] bg-[#8b7cf6]/25 px-2 py-0.5 font-mono text-[11px] font-bold text-[#dcd6ff]"
+              >
+                Tu sistema
+              </span>
+              <span
+                class="rounded-[4px] border border-[#ffb020]/40 bg-[#ffb020]/15 px-2 py-0.5 font-mono text-[11px] font-bold text-[#ffbe3b]"
+              >
+                Beta
+              </span>
+              <span
+                data-version="linux"
+                hidden
+                class="rounded-[4px] border border-[#34305a] bg-[#0d0b1a] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#c4c1d4]"
+              >
+              </span>
+            </div>
+          </div>
+
+          <p class="mt-6 text-sm leading-relaxed text-[#c4c1d4] sm:text-[15px]">
+            Elegí <strong class="font-semibold text-[#f6f4ef]">AppImage</strong>{' '}
+            (se le da permiso de ejecución y se abre) o paquete{' '}
+            <strong class="font-semibold text-[#f6f4ef]">.deb</strong> para
+            Debian y Ubuntu.
+          </p>
+
+          <div class="mt-7 grid gap-3 sm:grid-cols-2">
+            <a
+              href="#descargas"
+              data-descarga="linux-appimage"
+              class="btn-descarga inline-flex h-12 items-center justify-center gap-2 rounded-[6px] bg-[#3d29cc] px-4 text-sm font-bold text-white transition-colors hover:bg-[#4e3ae3]"
+            >
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-label>Descargar</span>
+            </a>
+
+            <a
+              href="#descargas"
+              data-descarga="linux-deb"
+              class="btn-descarga inline-flex h-12 items-center justify-center gap-2 rounded-[6px] border border-[#453f73] bg-[#211e3d] px-4 text-sm font-bold text-[#f6f4ef] transition-colors hover:border-[#8b7cf6] hover:bg-[#2a264d]"
+            >
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-label>Descargar</span>
+            </a>
+          </div>
+
+          <!-- Bloque terminal .deb -->
+          <div class="mt-6 rounded-[8px] border border-[#2c284c] bg-[#0d0b1a] p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] text-[#9894ad]">
+                Instalación del paquete .deb
+              </span>
+              <button
+                type="button"
+                data-copiar-deb
+                class="cursor-pointer rounded-[4px] border border-[#34305a] bg-[#1a1733] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#d4d1e2] transition-colors hover:border-[#8b7cf6] hover:text-white"
+              >
+                Copiar
+              </button>
+            </div>
+            <pre
+              class="mt-2 overflow-x-auto font-mono text-xs text-[#f6f4ef]"
+            ><span aria-hidden="true" class="mr-2 select-none text-[#8b7cf6]">$</span><code data-deb-comando>sudo apt install ./versori-stock_&lt;versión&gt;_amd64.deb</code></pre>
+          </div>
+        </div>
+
+        <p class="mt-7 text-xs leading-relaxed text-[#a8a4bc]">
+          Requiere llavero del sistema (<code class="font-mono text-[#e2dff0]">gnome-keyring</code>{' '}
+          o <code class="font-mono text-[#e2dff0]">KWallet</code>) para cifrar
+          credenciales locales.
+        </p>
+      </article>
+    </div>
+
+    <!-- Franja inferior de requisitos y actualizaciones -->
+    <div
+      class="mt-6 grid gap-4 rounded-[10px] border border-[#26233d] bg-[#131126] px-6 py-5 text-xs text-[#c4c1d4] sm:grid-cols-2 sm:px-8 sm:text-[13px]"
+    >
+      <div class="flex items-start gap-3">
+        <span
+          aria-hidden="true"
+          class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px] bg-[#211e3d] text-[#ffc21a]"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+        </span>
+        <p class="leading-relaxed">
+          <strong class="font-semibold text-[#f6f4ef]">Actualizaciones automáticas:</strong>{' '}
+          Windows y Linux descargan las nuevas versiones en segundo plano y se
           actualizan solas al cerrar la app.
         </p>
-        <p>
-          <span class="font-mono font-semibold text-[#f6f4ef]">Requisitos:</span>{' '}
+      </div>
+
+      <div class="flex items-start gap-3">
+        <span
+          aria-hidden="true"
+          class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px] bg-[#211e3d] text-[#8b7cf6]"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </span>
+        <p class="leading-relaxed">
+          <strong class="font-semibold text-[#f6f4ef]">Requisitos:</strong>{' '}
           pantalla de <span class="font-mono text-[#f6f4ef]">1366×768</span> o
           superior (ventana mínima{' '}
           <span class="font-mono text-[#f6f4ef]">1100×680</span>) y equipo de 64
