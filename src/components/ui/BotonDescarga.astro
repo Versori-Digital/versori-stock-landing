@@ -1,0 +1,15 @@
+---
+import Boton from './Boton.astro';
+
+interface Props {
+  archivo: 'exe' | 'appimage' | 'deb';
+  variante?: 'electrico' | 'borde';
+}
+
+const { archivo, variante } = Astro.props;
+---
+
+{/* El enlace lo pone `scripts/descargas.ts` cuando lee la última versión. */}
+<Boton variante={variante} data-descarga={archivo} role="link" aria-disabled="true">
+  <slot />
+</Boton>

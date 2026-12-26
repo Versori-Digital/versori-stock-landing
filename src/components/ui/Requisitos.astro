@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+{/* La versión real la pone el script; el texto oculto le guarda el lugar. */}
+<p class:list={['mt-4 text-[15px] leading-[1.45]', className]}>
+  Para Windows 10 y 11, y Linux en beta.{' '}
+  <span data-version class="invisible">Versión 0.0.0.</span>
+</p>

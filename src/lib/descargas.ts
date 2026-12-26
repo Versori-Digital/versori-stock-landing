@@ -14,8 +14,6 @@ export interface ManifiestoDescargas {
   linux?: DescargaLinux;
 }
 
-export type PlataformaDetectada = 'windows' | 'linux' | 'otra';
-
 export interface EnlacesResueltos {
   windows: {
     disponible: boolean;
@@ -29,25 +27,6 @@ export interface EnlacesResueltos {
     debUrl?: string;
     debNombre?: string;
   };
-}
-
-/**
- * Detecta la plataforma de escritorio desde el userAgent.
- * Dispositivos móviles (Android/iOS) caen en `otra` para no ofrecer un
- * instalador de Linux a un teléfono Android.
- */
-export function detectarPlataforma(userAgent: string): PlataformaDetectada {
-  const ua = userAgent.toLowerCase();
-  if (/android|iphone|ipad|ipod|mobile/.test(ua)) {
-    return 'otra';
-  }
-  if (/windows|win32|win64|wow64/.test(ua)) {
-    return 'windows';
-  }
-  if (/linux|x11/.test(ua)) {
-    return 'linux';
-  }
-  return 'otra';
 }
 
 export function normalizarBase(base: string): string {

@@ -2,47 +2,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   construirUrlDescarga,
-  detectarPlataforma,
   resolverManifiesto,
 } from '../src/lib/descargas.ts';
-
-describe('detectarPlataforma', () => {
-  it('detecta Windows en escritorio', () => {
-    assert.equal(
-      detectarPlataforma(
-        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36',
-      ),
-      'windows',
-    );
-  });
-
-  it('detecta Linux en escritorio', () => {
-    assert.equal(
-      detectarPlataforma(
-        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36',
-      ),
-      'linux',
-    );
-  });
-
-  it('trata Android como otra plataforma (no Linux de escritorio)', () => {
-    assert.equal(
-      detectarPlataforma(
-        'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Mobile Safari/537.36',
-      ),
-      'otra',
-    );
-  });
-
-  it('trata macOS e iOS como otra plataforma', () => {
-    assert.equal(
-      detectarPlataforma(
-        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15',
-      ),
-      'otra',
-    );
-  });
-});
 
 describe('construirUrlDescarga y resolverManifiesto', () => {
   const base = 'https://pub-7a35ba0b491d4f4395a18ea9ec00a45b.r2.dev/';
