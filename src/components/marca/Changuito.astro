@@ -1,0 +1,19 @@
+---
+import {
+  CHANGUITO_ACENTO,
+  CHANGUITO_CUERPO,
+  CHANGUITO_VIEWBOX,
+} from '../../lib/marca';
+
+interface Props {
+  acento?: string;
+  class?: string;
+}
+
+const { acento = 'var(--color-violeta)', class: className } = Astro.props;
+---
+
+<svg viewBox={CHANGUITO_VIEWBOX} aria-hidden="true" class:list={['block', className]}>
+  <path fill="currentColor" fill-rule="evenodd" d={CHANGUITO_CUERPO.join('')} />
+  <path fill={acento} d={CHANGUITO_ACENTO} />
+</svg>

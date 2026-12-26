@@ -1,0 +1,25 @@
+---
+interface Props {
+  /** Clase de color de texto: la onda se pinta con `currentColor`. */
+  class?: string;
+  invertida?: boolean;
+}
+
+const { class: className, invertida = false } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 1440 150"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  class:list={[
+    'block h-[clamp(56px,10vw,150px)] w-full',
+    invertida ? '-mt-px -scale-y-100' : '-mb-px',
+    className,
+  ]}
+>
+  <path
+    fill="currentColor"
+    d="M0 24C170 24 250 140 520 128C820 114 900 10 1140 12C1290 14 1380 60 1440 92V150H0Z"
+  />
+</svg>

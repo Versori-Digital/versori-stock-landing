@@ -1,0 +1,19 @@
+---
+import { MANCHA } from '../../lib/marca';
+
+interface Props {
+  estirada?: boolean;
+  class?: string;
+}
+
+const { estirada = false, class: className } = Astro.props;
+---
+
+<svg
+  viewBox={MANCHA.viewBox}
+  preserveAspectRatio={estirada ? 'none' : undefined}
+  aria-hidden="true"
+  class={className}
+>
+  <path fill="currentColor" d={MANCHA.trazo} />
+</svg>

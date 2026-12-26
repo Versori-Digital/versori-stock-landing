@@ -1,42 +1,33 @@
 ---
-import { WORDMARK_VERSORI_TRAZOS, WORDMARK_VERSORI_VIEWBOX } from '../../lib/marca';
+import {
+  CHANGUITO_ACENTO,
+  CHANGUITO_CUERPO,
+  PALABRA_STOCK,
+  WORDMARK_VERSORI_TRAZOS,
+} from '../../lib/marca';
 
 interface Props {
-  altura?: number;
   class?: string;
 }
 
-const { altura = 24, class: className = '' } = Astro.props;
-
-const [, , vbW, vbH] = WORDMARK_VERSORI_VIEWBOX.split(' ').map(Number);
-const anchoWordmark = Math.round(((altura * vbW) / vbH) * 100) / 100;
-const altoEtiqueta = Math.round(altura * (2 / 3) * 100) / 100;
-const radioOjal = Math.round(altoEtiqueta * 0.07 * 100) / 100;
-const centroOjal = Math.round(altoEtiqueta * 0.5 * 100) / 100;
-const mascara = `radial-gradient(circle at ${centroOjal}px 50%, transparent ${radioOjal}px, #000 ${radioOjal + 0.5}px)`;
+const { class: className } = Astro.props;
 ---
 
-<span
+<svg
+  viewBox="0 0 664 68"
   role="img"
   aria-label="Versori Stock"
-  class={`inline-flex items-center select-none ${className}`}
-  style={`gap: ${Math.round(altoEtiqueta * 0.28)}px;`}
+  fill="currentColor"
+  class:list={['block h-auto w-full text-electrico', className]}
 >
-  <svg
-    aria-hidden="true"
-    width={anchoWordmark}
-    height={altura}
-    viewBox={WORDMARK_VERSORI_VIEWBOX}
-    overflow="hidden"
-    class="lockup-texto block shrink-0"
-  >
-    {WORDMARK_VERSORI_TRAZOS.map((d) => <path d={d} />)}
-  </svg>
-  <span
-    aria-hidden="true"
-    class="lockup-etiqueta inline-block shrink-0 whitespace-nowrap font-mono font-bold"
-    style={`height:${altoEtiqueta}px;line-height:${altoEtiqueta}px;padding-left:${Math.round(altoEtiqueta * 0.9)}px;padding-right:${Math.round(altoEtiqueta * 0.5)}px;border-radius:${Math.max(2, Math.round(altoEtiqueta * 0.08))}px;font-size:${Math.round(altoEtiqueta * 0.5)}px;letter-spacing:0.2em;mask-image:${mascara};-webkit-mask-image:${mascara};`}
-  >
-    STOCK
-  </span>
-</span>
+  <g transform="scale(.7) translate(0 -2)">
+    <path fill-rule="evenodd" d={CHANGUITO_CUERPO.join('')} />
+    <path class="fill-violeta" d={CHANGUITO_ACENTO} />
+  </g>
+  <g transform="translate(82 0)">
+    {WORDMARK_VERSORI_TRAZOS.map((d) => <path fill-rule="evenodd" d={d} />)}
+  </g>
+  <g transform="translate(394 0)">
+    {PALABRA_STOCK.map((d) => <path fill-rule="evenodd" d={d} />)}
+  </g>
+</svg>
