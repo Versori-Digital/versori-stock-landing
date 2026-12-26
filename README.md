@@ -21,6 +21,17 @@ PUBLIC_DESCARGAS_MANIFEST=/descargas.dev.json
 
 Sin esa variable, la página consulta `${URL_DESCARGAS}descargas.json` y muestra `"Próximamente"` si el archivo todavía no existe o falta alguna plataforma.
 
+## Cómo está armada
+
+- `src/pages/index.astro` ordena las secciones de `src/components/sections/`.
+- `src/data/` tiene lo que más cambia: lugares del plano, planes, dudas y zonas del menú.
+- **Precios:** se cargan en `src/data/planes.ts`. Con `precioMensual: null` la página muestra "A consultar".
+- `src/assets/capturas/` son pantallas reales de la app con datos inventados y los colores de Versori. `src/components/dibujos/` son pantallas dibujadas: la web del dueño, los celulares y el ticket.
+- `src/lib/marca.ts` guarda los trazos del logo. El de VERSORI no se redibuja.
+- Colores: solo los de Versori (`src/styles/global.css`), sin amarillo ni verde.
+
+Hace falta Node 24 (`nvm use`).
+
 ## Build de producción
 
 ```bash
