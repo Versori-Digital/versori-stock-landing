@@ -1,0 +1,164 @@
+---
+import comercio from '../../assets/dibujos/comercio.svg';
+import { LUGARES } from '../../data/lugares';
+import Mancha from '../formas/Mancha.astro';
+import Boton from '../ui/Boton.astro';
+import BotonWhatsapp from '../ui/BotonWhatsapp.astro';
+import Requisitos from '../ui/Requisitos.astro';
+---
+
+<section class="portada">
+  <Mancha class="mancha text-lila" />
+  <div class="texto margen">
+    <h1 class="titulo-grande text-[min(11.8vw,clamp(46px,6.2vw,92px))]">
+      <span class="block">Tu negocio vende</span>
+      <span class="block">aunque se corte</span>
+      <span class="block">internet</span>
+    </h1>
+    <p class="mt-6 mb-[26px] max-w-[27ch] text-[clamp(17px,1.4vw,20px)]">
+      Cajas, stock, facturas de ARCA y Mercado Pago en un solo sistema. Tocá un lugar
+      del plano y mirá qué hace Versori ahí.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <Boton variante="negro" href="#descargas">Descargar</Boton>
+      <BotonWhatsapp />
+    </div>
+    <Requisitos class="max-w-[30ch] text-tinta-suave" />
+  </div>
+
+  <div class="plano">
+    <div class="relative">
+      <img
+        src={comercio.src}
+        width="1010"
+        height="760"
+        fetchpriority="high"
+        class="block h-auto w-full"
+        alt="Dibujo de un comercio visto desde arriba: depósito, góndolas, dos cajas, otra sucursal y la computadora del dueño, todo conectado"
+      />
+      {
+        LUGARES.map(({ id, nombre, posicion }, i) => (
+          <button
+            type="button"
+            class="cartel"
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            data-ir-a-lugar={id}
+            style={`left: ${posicion.x}%; top: ${posicion.y}%`}
+          >
+            {nombre}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Sube por debajo de la barra, que mide 72 px. */
+  .portada {
+    position: relative;
+    overflow: hidden;
+    margin-top: -72px;
+    padding-top: calc(72px + clamp(28px, 4vw, 56px));
+  }
+
+  .portada :global(.mancha) {
+    position: absolute;
+    top: -60px;
+    right: -16%;
+    width: 74%;
+  }
+
+  /* El bloque ocupa todo el ancho y pasa por encima del plano: solo su
+     contenido recibe toques, así los carteles de atrás siguen funcionando. */
+  .texto {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .texto > :global(*) {
+    width: fit-content;
+    pointer-events: auto;
+  }
+
+  .plano {
+    max-width: 1440px;
+    margin: clamp(-350px, -23vw, -200px) 0 0 auto;
+    padding: 0 clamp(0px, 1vw, 20px) 20px clamp(0px, 30.5vw, 450px);
+  }
+
+  .cartel {
+    position: absolute;
+    min-height: 36px;
+    padding: 0 13px;
+    transform: translate(-50%, -100%);
+    border: 1.5px solid var(--color-negro);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cartel::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: 18px;
+    border-left: 1.5px solid var(--color-negro);
+  }
+
+  .cartel[aria-pressed='true'] {
+    background: var(--color-negro);
+    color: #fff;
+  }
+
+  @media (max-width: 1000px) {
+    .portada :global(.mancha) {
+      top: 420px;
+      right: -60%;
+      width: 170%;
+    }
+
+    .plano {
+      margin-top: 32px;
+      padding-left: 0;
+    }
+  }
+
+  /* En el celular los carteles no entran: quedan puntos de 44 px. */
+  @media (max-width: 820px) {
+    .cartel {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      transform: translate(-50%, -70%);
+      border: 0;
+      font-size: 0;
+    }
+
+    .cartel,
+    .cartel[aria-pressed='true'] {
+      background: none;
+    }
+
+    .cartel::before {
+      content: '';
+      position: absolute;
+      inset: 13px;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      background: var(--color-violeta);
+    }
+
+    .cartel[aria-pressed='true']::before {
+      background: var(--color-negro);
+    }
+
+    .cartel::after {
+      display: none;
+    }
+  }
+</style>

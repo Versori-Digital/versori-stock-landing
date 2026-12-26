@@ -1,0 +1,49 @@
+---
+import { SUCURSALES, VENDIDO_HOY } from '../../data/negocio';
+import Navegador from './Navegador.astro';
+import TablaStock from './TablaStock.astro';
+---
+
+<Navegador>
+  <div class="p-[clamp(18px,2.4vw,32px)]">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">
+      <p
+        class="text-[clamp(34px,3.6vw,52px)] font-[750] tracking-[-0.045em] tabular-nums"
+      >
+        {VENDIDO_HOY}
+      </p>
+      <p class="text-[15px] text-tinta-suave">Vendido hoy en las tres sucursales</p>
+    </div>
+    <div
+      class="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,270px),1fr))] gap-x-12 gap-y-6"
+    >
+      <ul>
+        {
+          SUCURSALES.map(({ nombre, vendido, porcentaje }, i) => (
+            <li class="py-[11px]">
+              <div class="flex justify-between gap-4">
+                <span class="font-semibold">{nombre}</span>
+                <span class="tabular-nums">{vendido}</span>
+              </div>
+              <div class="mt-[7px] h-2.5 rounded-[5px] bg-lila-claro">
+                <div
+                  class:list={[
+                    'h-2.5 rounded-[5px]',
+                    i === 0 ? 'bg-violeta' : 'bg-electrico',
+                  ]}
+                  style={`width: ${porcentaje}%`}
+                />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <TablaStock />
+    </div>
+    <p class="mt-[22px] border-t border-linea pt-4 leading-[1.45]">
+      <strong class="font-[650]">Terminal se quedó sin aceite.</strong> En Centro hay
+      79.{' '}
+      <span class="font-[650] text-electrico">Pasar 24 a Terminal</span>
+    </p>
+  </div>
+</Navegador>

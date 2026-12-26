@@ -1,52 +1,20 @@
 ---
+import Boton from '../components/ui/Boton.astro';
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/ui/Header.astro';
-import Footer from '../components/ui/Footer.astro';
 ---
 
 <Layout
   titulo="Página no encontrada — Versori Stock"
   descripcion="La página que buscás no existe en Versori Stock."
 >
-  <Header />
-  <main
-    id="contenido"
-    class="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6"
-  >
-    <p class="font-mono text-sm font-semibold text-accent">Error 404</p>
-    <h1 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">
-      No encontramos esta página
-    </h1>
-    <p class="mt-3 text-base text-ink-secondary">
-      El enlace puede estar desactualizado o mal escrito. Volvé al inicio para
-      conocer Versori Stock o descargar la última versión.
+  <section class="margen aire-arriba aire-abajo">
+    <h1 class="titulo max-w-[14ch]">Esta página no existe</h1>
+    <p class="bajada text-tinta-suave">
+      El enlace puede estar viejo o mal escrito. Desde el inicio llegás a todo.
     </p>
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a
-        href="/"
-        class="inline-flex h-11 items-center justify-center rounded-[6px] bg-signal px-5 text-sm font-bold text-signal-ink transition-colors hover:bg-signal-hover"
-      >
-        Ir al inicio
-      </a>
-      <a
-        href="/#descargas"
-        class="inline-flex h-11 items-center justify-center rounded-[6px] border border-border bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:bg-sunken"
-      >
-        Ver descargas
-      </a>
+    <div class="flex flex-wrap gap-3">
+      <Boton href="/">Ir al inicio</Boton>
+      <Boton variante="borde" href="/#descargas">Ver descargas</Boton>
     </div>
-  </main>
-  <Footer />
-  <script>
-    const CLAVE_TEMA = 'versori-landing.tema';
-    const btn = document.getElementById('btn-tema');
-    btn?.addEventListener('click', () => {
-      const siguiente =
-        document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
-      document.documentElement.dataset.tema = siguiente;
-      try {
-        localStorage.setItem(CLAVE_TEMA, siguiente);
-      } catch {}
-    });
-  </script>
+  </section>
 </Layout>

@@ -1,0 +1,39 @@
+---
+import { STOCK_BAJO, STOCK_POR_SUCURSAL, SUCURSALES } from '../../data/negocio';
+---
+
+<table class="w-full border-collapse text-base">
+  <thead class="text-sm text-tinta-suave">
+    <tr>
+      <th scope="col" class="py-2.5 text-left font-medium">Stock</th>
+      {
+        SUCURSALES.map(({ nombre }) => (
+          <th scope="col" class="py-2.5 text-right font-medium">
+            {nombre}
+          </th>
+        ))
+      }
+    </tr>
+  </thead>
+  <tbody>
+    {
+      STOCK_POR_SUCURSAL.map(({ producto, unidades }) => (
+        <tr class="border-t border-linea">
+          <th scope="row" class="py-3 text-left font-semibold">
+            {producto}
+          </th>
+          {unidades.map((cantidad) => (
+            <td
+              class:list={[
+                'py-3 text-right tabular-nums',
+                cantidad < STOCK_BAJO && 'font-bold text-violeta-texto',
+              ]}
+            >
+              {cantidad}
+            </td>
+          ))}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

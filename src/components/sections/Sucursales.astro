@@ -1,0 +1,60 @@
+---
+import { ESTRELLA } from '../../lib/marca';
+import CelularPrecio from '../dibujos/CelularPrecio.astro';
+import WebDelDuenio from '../dibujos/WebDelDuenio.astro';
+import Onda from '../formas/Onda.astro';
+
+const CONTROLES = [
+  {
+    titulo: 'Precios',
+    detalle: 'Los cambiás una vez y llegan a todas las sucursales.',
+  },
+  {
+    titulo: 'Stock',
+    detalle: 'Ves dónde sobra y dónde falta antes de comprar de más.',
+  },
+  {
+    titulo: 'Cajas',
+    detalle: 'Quién abrió, cuánto tenía que haber y cuánto contó.',
+  },
+  {
+    titulo: 'Permisos',
+    detalle: 'Decidís qué puede tocar cada persona en cada local.',
+  },
+];
+---
+
+<Onda class="text-negro" />
+<section class="margen relative bg-negro pt-8 pb-16 text-white">
+  <svg
+    viewBox={ESTRELLA.viewBox}
+    aria-hidden="true"
+    class="absolute -top-10 right-[6%] w-[150px] text-violeta max-tablet:-top-6 max-tablet:w-20"
+  >
+    <path fill="currentColor" d={ESTRELLA.trazo}></path>
+  </svg>
+  <h2 id="sucursales" class="titulo relative max-w-[13ch]">
+    Todo tu negocio, desde donde estés
+  </h2>
+  <p class="bajada relative max-w-[50ch] text-lila-suave">
+    Una sucursal o diez. Entrás a la web, ves lo que pasa en cada local y decidís desde
+    ahí, sin llamar a nadie.
+  </p>
+  <div class="relative grid items-end gap-8 ancho:grid-cols-[minmax(0,1fr)_250px]">
+    <WebDelDuenio />
+    <div class="mx-auto w-[250px]"><CelularPrecio /></div>
+  </div>
+  <div
+    class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] gap-x-10"
+  >
+    {
+      CONTROLES.map(({ titulo, detalle }) => (
+        <div class="border-t border-white/30 py-5">
+          <h3 class="text-[22px] font-bold tracking-[-0.02em]">{titulo}</h3>
+          <p class="mt-2 text-[17px] text-lila-suave">{detalle}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+<Onda class="text-negro" invertida />

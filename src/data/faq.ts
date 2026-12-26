@@ -5,23 +5,26 @@ export interface PreguntaFrecuente {
 
 export const PREGUNTAS_FRECUENTES: readonly PreguntaFrecuente[] = [
   {
-    pregunta: '¿Necesito Internet para usar Versori Stock?',
+    pregunta: '¿Necesito internet para vender?',
     respuesta:
-      'No para vender, abrir o cerrar caja, controlar stock ni llevar cuentas corrientes: la base funciona de forma local en tu PC. Sí necesitás conexión para facturar con ARCA, cobrar con Mercado Pago QR y subir el backup a la nube.',
+      'No. Vendés, cobrás y facturás sin conexión. Internet hace falta para el QR de Mercado Pago, la web del dueño y las copias en la nube.',
   },
   {
-    pregunta: '¿Dónde quedan guardados mis datos?',
+    pregunta: '¿Puedo traer mis productos?',
     respuesta:
-      'En tu propia computadora, dentro de una base local. Si desinstalás la aplicación tus datos no se borran. Además podés activar backups automáticos en una carpeta local y en la nube.',
+      'Sí. Bajás la plantilla, pegás tu lista con precios y stock, y la subís. Antes de guardar ves qué entra y qué tiene errores.',
   },
   {
-    pregunta: '¿Cómo se actualiza la aplicación?',
-    respuesta:
-      'Sola. Cuando hay una versión nueva la descarga en segundo plano sin molestar y la instala la próxima vez que cerrás Versori Stock, así nunca te corta una venta.',
+    pregunta: '¿Y si se rompe la computadora?',
+    respuesta: 'Instalás Versori Stock en otra, recuperás la última copia y seguís.',
   },
   {
-    pregunta: '¿Cuánto cuesta?',
+    pregunta: '¿Sirve mi lector de código de barras?',
     respuesta:
-      'Todavía estamos definiendo los planes. Si querés probar Versori Stock en tu comercio o conocer las novedades del lanzamiento, escribinos por WhatsApp o por correo y lo charlamos.',
+      'Sí, si se conecta por USB y escribe como un teclado, que es lo que hacen casi todos.',
+  },
+  {
+    pregunta: '¿Me ayudan a empezar?',
+    respuesta: 'Sí. Nos escribís por WhatsApp y lo dejamos andando con vos.',
   },
 ];

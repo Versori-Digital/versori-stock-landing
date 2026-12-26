@@ -1,0 +1,27 @@
+---
+import { SUCURSALES } from '../../data/negocio';
+import Celular from './Celular.astro';
+---
+
+<Celular class="outline outline-white/35">
+  <div class="bg-electrico px-[18px] pt-[26px] pb-5 text-white">
+    <p class="text-sm">Yerba 1 kg</p>
+    <p class="mt-1.5 text-[32px] font-[750] tracking-[-0.04em]">$ 4.850</p>
+  </div>
+  <div class="px-[18px] pt-4 pb-5 text-sm">
+    <p class="text-tinta-suave">Precio nuevo</p>
+    <p
+      class="mt-1.5 mb-3.5 rounded-md border-2 border-electrico px-3 py-2.5 text-xl font-bold"
+    >
+      $ 5.200
+    </p>
+    {
+      SUCURSALES.map(({ nombre }) => (
+        <p class="flex justify-between border-t border-linea py-[9px]">
+          <span>{nombre}</span>
+          <span class="font-[650] text-electrico">Actualizado</span>
+        </p>
+      ))
+    }
+  </div>
+</Celular>

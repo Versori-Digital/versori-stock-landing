@@ -1,0 +1,27 @@
+---
+import Onda from '../formas/Onda.astro';
+import Changuito from '../marca/Changuito.astro';
+import Boton from '../ui/Boton.astro';
+import BotonWhatsapp from '../ui/BotonWhatsapp.astro';
+import Requisitos from '../ui/Requisitos.astro';
+---
+
+<Onda class="text-lila" />
+<section
+  class="margen flex flex-wrap items-center justify-between gap-10 bg-lila pt-6 pb-[clamp(56px,7vw,96px)]"
+>
+  <div>
+    <h2 class="titulo-grande mb-[18px] max-w-[9ch] text-[clamp(42px,7vw,104px)]">
+      Hoy ya podés vender
+    </h2>
+    <p class="mb-7 max-w-[40ch] text-[18px]">
+      Lo instalás, cargás tus productos y abrís la caja. Si querés, lo hacemos juntos.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <Boton variante="negro" href="#descargas">Descargar</Boton>
+      <BotonWhatsapp />
+    </div>
+    <Requisitos />
+  </div>
+  <Changuito acento="#fff" class="w-[clamp(200px,28vw,380px)] text-electrico" />
+</section>

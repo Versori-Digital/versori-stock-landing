@@ -1,0 +1,58 @@
+---
+import cierre from '../../assets/capturas/cierre.webp';
+import Mancha from '../formas/Mancha.astro';
+import Captura from '../ui/Captura.astro';
+
+const MOMENTOS = [
+  {
+    hora: '08:00',
+    titulo: 'Abrís la caja',
+    detalle: 'Contás el cambio y arranca el turno, a nombre de quien atiende.',
+  },
+  {
+    hora: '13:20',
+    titulo: 'Llega el proveedor',
+    detalle: 'Recibís lo que trajo y el stock sube en ese momento.',
+  },
+  {
+    hora: '21:30',
+    titulo: 'Cerrás el día',
+    detalle: 'El sistema dice cuánto tiene que haber. Vos contás los billetes.',
+  },
+];
+---
+
+<section class="margen aire-arriba aire-abajo">
+  <div class="flex flex-wrap items-center gap-x-[72px] gap-y-12">
+    <div class="min-w-0 flex-[3_1_min(100%,520px)]">
+      <h2 class="titulo max-w-[13ch]">De abrir la caja a cerrar el día</h2>
+      <ol class="mt-10 border-b border-linea">
+        {
+          MOMENTOS.map(({ hora, titulo, detalle }) => (
+            <li class="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-t border-linea py-[26px]">
+              <span class="min-w-[2.55em] flex-none text-[clamp(56px,6.6vw,100px)] leading-[.9] font-[750] tracking-[-0.06em] text-electrico tabular-nums">
+                {hora}
+              </span>
+              <div class="flex-[1_1_240px]">
+                <h3 class="text-2xl font-bold tracking-[-0.025em]">{titulo}</h3>
+                <p class="mt-1.5 max-w-[36ch] text-[17px] text-tinta-suave">{detalle}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div class="relative min-w-0 flex-[2_1_380px] px-[4%] py-[6%]">
+      <Mancha
+        estirada
+        class="absolute inset-0 h-full w-full -scale-x-100 text-lila"
+      />
+      <Captura
+        src={cierre}
+        alt="Arqueo de caja: el efectivo esperado y los billetes contados"
+        recortable={false}
+        class="relative"
+      />
+    </div>
+  </div>
+</section>

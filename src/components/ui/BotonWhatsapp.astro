@@ -1,0 +1,13 @@
+---
+import { CONTACTO } from '../../config';
+import Boton from './Boton.astro';
+---
+
+<Boton
+  variante="borde"
+  href={CONTACTO.whatsappHref}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <slot>Hablar por WhatsApp</slot>
+</Boton>

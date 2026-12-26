@@ -1,0 +1,13 @@
+---
+import qr from '../../assets/dibujos/qr.svg';
+import Celular from './Celular.astro';
+---
+
+<Celular class="px-5 pt-[30px] pb-7 text-center">
+  <p class="text-[15px] text-tinta-suave">Almacén Don Julio</p>
+  <p class="mt-1 mb-[18px] text-[32px] font-[750] tracking-[-0.04em] tabular-nums">
+    $ 17.680
+  </p>
+  <img src={qr.src} width="21" height="21" alt="" class="block h-auto w-full" />
+  <p class="mt-[18px] text-[15px] leading-[1.4]">Escaneá con Mercado Pago</p>
+</Celular>

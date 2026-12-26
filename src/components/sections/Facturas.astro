@@ -1,0 +1,73 @@
+---
+import facturas from '../../assets/capturas/facturas.webp';
+import Ticket from '../dibujos/Ticket.astro';
+import Mancha from '../formas/Mancha.astro';
+import Captura from '../ui/Captura.astro';
+import ListaConLineas from '../ui/ListaConLineas.astro';
+
+const PUNTOS = [
+  { titulo: 'A, B o C,', detalle: 'según tu condición y la del cliente.' },
+  {
+    titulo: 'Sin internet',
+    detalle: 'la factura sale igual, con el código anticipado de ARCA.',
+  },
+  {
+    titulo: 'Si devolvés o anulás',
+    detalle: 'la nota de crédito se hace desde la misma venta.',
+  },
+  { titulo: 'Tu CUIT', detalle: 'se conecta una sola vez, con tu certificado.' },
+];
+---
+
+<section class="margen aire-arriba aire-abajo">
+  <div class="flex flex-wrap-reverse items-center gap-x-[72px] gap-y-12">
+    <div class="muestra">
+      <Mancha
+        estirada
+        class="absolute top-[2%] left-[-8%] h-[96%] w-[112%] text-violeta"
+      />
+      <div class="listado">
+        <Captura src={facturas} alt="Facturas A y B autorizadas por ARCA" />
+      </div>
+      <div class="ticket"><Ticket /></div>
+    </div>
+    <div class="min-w-0 flex-[2_1_340px]">
+      <h2 id="facturas" class="titulo max-w-[11ch]">La factura sale con la venta</h2>
+      <p class="bajada text-tinta-suave">
+        Elegís ticket o factura en la misma ventana del cobro. Versori le pide el CAE a
+        ARCA y lo imprime con el QR.
+      </p>
+      <ListaConLineas items={PUNTOS} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .muestra {
+    position: relative;
+    flex: 3 1 min(100%, 480px);
+    min-width: 0;
+    padding: 7% 0;
+  }
+
+  .listado {
+    position: relative;
+    width: 88%;
+  }
+
+  .ticket {
+    position: relative;
+    width: 290px;
+    margin: -170px 0 0 auto;
+  }
+
+  @media (max-width: 820px) {
+    .listado {
+      width: 100%;
+    }
+
+    .ticket {
+      margin: -90px auto 0;
+    }
+  }
+</style>

@@ -20,9 +20,10 @@ export const SITIO = {
   nombre: 'Versori Stock',
   eslogan: 'Gestión comercial y punto de venta para comercios argentinos',
   descripcion:
-    'Aplicación de escritorio para comercios argentinos. Vendé sin Internet, controlá stock y caja, facturá con ARCA y cobrá con Mercado Pago QR.',
+    'Cajas, stock, facturas de ARCA y Mercado Pago en un solo sistema. Tu negocio vende aunque se corte internet, y lo manejás desde la web.',
   url: 'https://versori-stock.pages.dev',
   idioma: 'es-AR',
+  versoriReservas: 'https://versorisports.com',
 } as const;
 
 export const CONTACTO = {

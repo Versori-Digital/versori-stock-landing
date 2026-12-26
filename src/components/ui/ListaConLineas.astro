@@ -1,0 +1,28 @@
+---
+interface Props {
+  items: ReadonlyArray<{ titulo: string; detalle: string }>;
+  sobreColor?: boolean;
+}
+
+const { items, sobreColor = false } = Astro.props;
+const linea = sobreColor ? 'border-white/30' : 'border-linea';
+---
+
+<ul class:list={['border-b', linea]}>
+  {
+    items.map(({ titulo, detalle }) => (
+      <li
+        class:list={[
+          'border-t py-4 text-[17px] leading-normal',
+          linea,
+          sobreColor ? 'text-lila-claro' : 'text-tinta-suave',
+        ]}
+      >
+        <strong class:list={['font-[650]', sobreColor ? 'text-white' : 'text-tinta']}>
+          {titulo}
+        </strong>{' '}
+        {detalle}
+      </li>
+    ))
+  }
+</ul>

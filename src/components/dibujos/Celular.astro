@@ -1,0 +1,16 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    'overflow-hidden rounded-[34px] border-[7px] border-negro bg-white text-tinta',
+    className,
+  ]}
+>
+  <slot />
+</div>

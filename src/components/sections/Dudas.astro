@@ -1,0 +1,23 @@
+---
+import { PREGUNTAS_FRECUENTES } from '../../data/faq';
+---
+
+<section class="margen aire-abajo">
+  <div class="flex flex-wrap gap-x-[72px] gap-y-8">
+    <h2 id="dudas" class="titulo flex-[1_1_280px]">Dudas</h2>
+    <div class="flex-[2_1_min(100%,480px)] border-b border-linea">
+      {
+        PREGUNTAS_FRECUENTES.map(({ pregunta, respuesta }, i) => (
+          <details class="border-t border-linea" open={i === 0}>
+            <summary class="cursor-pointer py-5 text-xl font-[650] tracking-[-0.02em] marker:text-electrico">
+              {pregunta}
+            </summary>
+            <p class="mb-[22px] max-w-[58ch] text-[17px] leading-[1.55] text-tinta-suave">
+              {respuesta}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

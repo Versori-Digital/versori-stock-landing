@@ -1,0 +1,32 @@
+---
+const FUNCIONES = [
+  { titulo: 'Combos', detalle: 'Tres productos, un precio. Descuentan cada componente.' },
+  { titulo: 'Productos por peso', detalle: 'Queso, fiambre o alimento suelto, con decimales.' },
+  { titulo: 'Lista de precios', detalle: 'Con el historial de cada cambio.' },
+  { titulo: 'Clientes y fiado', detalle: 'Estado de cuenta, vencimientos y cobros.' },
+  { titulo: 'Proveedores', detalle: 'Qué les compraste y cuánto les debés.' },
+  { titulo: 'Recuentos', detalle: 'Contás el depósito y el sistema corrige la diferencia.' },
+  { titulo: 'Reportes', detalle: 'Ventas, caja, stock y cuentas. Los exportás.' },
+  { titulo: 'Usuarios y permisos', detalle: 'Cajero, encargado o los roles que armes.' },
+  { titulo: 'Copias de seguridad', detalle: 'Una por día en tu computadora y otra en la nube.' },
+  { titulo: 'Traer tus datos', detalle: 'Productos, clientes y stock desde un archivo.' },
+  { titulo: 'Ticketera y lector', detalle: 'Los que ya tenés, conectados por USB.' },
+  { titulo: 'Tema oscuro', detalle: 'Para el turno noche.' },
+];
+---
+
+<section class="margen aire-abajo">
+  <h2 class="titulo max-w-[12ch]">Y todo esto también viene</h2>
+  <div
+    class="mt-11 grid grid-cols-[repeat(auto-fit,minmax(min(100%,270px),1fr))] gap-x-12"
+  >
+    {
+      FUNCIONES.map(({ titulo, detalle }) => (
+        <div class="border-t border-linea py-[18px]">
+          <h3 class="text-[19px] font-[650] tracking-[-0.015em]">{titulo}</h3>
+          <p class="mt-[5px] leading-[1.45] text-tinta-suave">{detalle}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+import { PLANES } from '../../data/planes';
+import Boton from '../ui/Boton.astro';
+import BotonWhatsapp from '../ui/BotonWhatsapp.astro';
+
+const enPesos = (monto: number) => `$ ${monto.toLocaleString('es-AR')}`;
+---
+
+<section class="margen aire-abajo">
+  <h2 id="precios" class="titulo max-w-[14ch]">Pagás por el tamaño de tu negocio</h2>
+  <p class="bajada text-tinta-suave">
+    Todos los planes traen el sistema completo. Cambia cuántas cajas y cuántos locales
+    conectás.
+  </p>
+  {
+    PLANES.map(({ nombre, detalle, precioMensual }) => (
+      <div class="flex flex-wrap items-baseline gap-x-8 gap-y-1.5 border-t border-linea py-[22px]">
+        <h3 class="flex-[1_1_220px] text-[26px] leading-tight font-[650] tracking-[-0.025em]">
+          {nombre}
+        </h3>
+        <p class="flex-[2_1_260px] text-[17px] text-tinta-suave">{detalle}</p>
+        <p class="flex-[0_1_220px] text-2xl font-[650] tracking-[-0.02em] tabular-nums">
+          {precioMensual === null ? (
+            'A consultar'
+          ) : (
+            <>
+              {enPesos(precioMensual)}
+              <span class="text-[15px] font-normal tracking-normal text-tinta-suave">
+                por mes
+              </span>
+            </>
+          )}
+        </p>
+      </div>
+    ))
+  }
+  <div class="flex flex-wrap gap-3 border-t border-linea pt-7">
+    <Boton href="#descargas">Descargar</Boton>
+    <BotonWhatsapp>Consultar por WhatsApp</BotonWhatsapp>
+  </div>
+</section>

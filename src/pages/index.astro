@@ -1,23 +1,38 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/ui/Header.astro';
-import Footer from '../components/ui/Footer.astro';
-import Hero from '../components/sections/Hero.astro';
-import BentoProducto from '../components/sections/BentoProducto.astro';
+import Cierre from '../components/sections/Cierre.astro';
+import Cobros from '../components/sections/Cobros.astro';
 import Descargas from '../components/sections/Descargas.astro';
-import Faq from '../components/sections/Faq.astro';
-import Contacto from '../components/sections/Contacto.astro';
+import Dudas from '../components/sections/Dudas.astro';
+import Facturas from '../components/sections/Facturas.astro';
+import Lugares from '../components/sections/Lugares.astro';
+import Portada from '../components/sections/Portada.astro';
+import Precios from '../components/sections/Precios.astro';
+import Sucursales from '../components/sections/Sucursales.astro';
+import TodoLoDemas from '../components/sections/TodoLoDemas.astro';
+import UnDia from '../components/sections/UnDia.astro';
+import VariasCajas from '../components/sections/VariasCajas.astro';
+import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
-  <Header />
-  <main id="contenido">
-    <Hero />
-    <BentoProducto />
-    <Descargas />
-    <Faq />
-    <Contacto />
-  </main>
-  <Footer />
-  <script src="../scripts/descargas.ts"></script>
+  <Portada />
+  <Lugares />
+  <Cobros />
+  <Facturas />
+  <VariasCajas />
+  <Sucursales />
+  <UnDia />
+  <TodoLoDemas />
+  <Precios />
+  <Descargas />
+  <Dudas />
+  <Cierre />
 </Layout>
+
+<script>
+  import { iniciarDescargas } from '../scripts/descargas';
+  import { iniciarLugares } from '../scripts/lugares';
+
+  iniciarLugares();
+  void iniciarDescargas();
+</script>

@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'class'> {
+  variante?: 'electrico' | 'negro' | 'borde';
+}
+
+const { variante = 'electrico', ...resto } = Astro.props;
+
+const COLORES = {
+  electrico: 'border-electrico bg-electrico text-white hover:border-indigo hover:bg-indigo',
+  negro: 'border-negro bg-negro text-white hover:border-tinta-suave hover:bg-tinta-suave',
+  borde: 'border-negro bg-transparent text-negro hover:bg-negro hover:text-white',
+} as const;
+---
+
+<a
+  class:list={[
+    'boton inline-flex min-h-12 items-center justify-center rounded-md border px-[22px] font-semibold whitespace-nowrap no-underline transition-colors',
+    COLORES[variante],
+  ]}
+  {...resto}
+>
+  <slot />
+</a>

@@ -1,0 +1,11 @@
+---
+const PUNTOS = ['bg-electrico', 'bg-violeta', 'bg-lila'];
+---
+
+<div class="overflow-hidden rounded-[10px] border border-negro bg-white text-tinta">
+  <div class="flex h-9 items-center gap-1.5 bg-lila-claro px-3.5">
+    {PUNTOS.map((color) => <span class:list={['size-[9px] rounded-full', color]} />)}
+    <span class="ml-3.5 text-[13px] text-tinta-suave">Tu negocio en la web</span>
+  </div>
+  <slot />
+</div>

@@ -1,0 +1,62 @@
+---
+import cajasEnRed from '../../assets/dibujos/cajas-en-red.svg';
+import ListaConLineas from '../ui/ListaConLineas.astro';
+
+const SITUACIONES = [
+  {
+    titulo: 'Se corta internet',
+    detalle: 'y las cajas siguen vendiendo y hablándose por la red del local.',
+  },
+  {
+    titulo: 'Se apaga una',
+    detalle:
+      'y las otras siguen. No hay una computadora principal de la que dependan todas.',
+  },
+  {
+    titulo: 'Vuelve',
+    detalle: 'y se pone al día sola con lo que se vendió mientras tanto.',
+  },
+];
+
+const CARTELES = [
+  { texto: 'Caja 1 vende una yerba', x: 76.4, y: 29.2, color: 'bg-negro' },
+  { texto: 'Caja 2 ve que quedan 20', x: 22.7, y: 22.9, color: 'bg-electrico' },
+  { texto: 'Caja 3 también', x: 59.7, y: 63, color: 'bg-violeta-texto' },
+];
+---
+
+<section class="margen aire-abajo pt-[clamp(24px,3vw,48px)]">
+  <h2 id="cajas" class="titulo max-w-[14ch]">Varias cajas, un solo stock</h2>
+  <div class="mt-6 flex flex-wrap items-center gap-x-[72px] gap-y-8">
+    <div class="relative min-w-0 flex-[3_1_min(100%,520px)]">
+      <img
+        src={cajasEnRed.src}
+        width="670"
+        height="560"
+        loading="lazy"
+        class="block h-auto w-full"
+        alt="Tres cajas de un mismo local conectadas entre sí, sin una computadora principal"
+      />
+      {
+        CARTELES.map(({ texto, x, y, color }) => (
+          <span
+            class:list={[
+              'absolute -translate-x-1/2 -translate-y-full rounded-md px-3 py-[7px] text-[15px] font-semibold whitespace-nowrap text-white max-tablet:px-2 max-tablet:py-[5px] max-tablet:text-xs',
+              color,
+            ]}
+            style={`left: ${x}%; top: ${y}%`}
+          >
+            {texto}
+          </span>
+        ))
+      }
+    </div>
+    <div class="min-w-0 flex-[2_1_320px]">
+      <p class="mb-7 max-w-[42ch] text-[18px] leading-[1.55] text-tinta-suave">
+        Las cajas se conectan entre ellas por la red del local. Lo que se vende en una se
+        descuenta en todas, con o sin internet.
+      </p>
+      <ListaConLineas items={SITUACIONES} />
+    </div>
+  </div>
+</section>

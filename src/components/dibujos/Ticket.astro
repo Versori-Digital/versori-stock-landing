@@ -1,0 +1,49 @@
+---
+import qr from '../../assets/dibujos/qr.svg';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const RENGLONES = [
+  ['2 Yerba 1 kg', '9.700,00'],
+  ['1 Aceite 900 ml', '2.280,00'],
+  ['3 Fideos 500 g', '5.700,00'],
+] as const;
+
+const CORTE = 'mt-3 border-t border-dashed border-tinta-suave pt-3';
+---
+
+<div
+  class:list={[
+    'border border-linea bg-white px-5 pt-[22px] pb-[26px] font-mono text-[13px] leading-[1.6] text-negro',
+    className,
+  ]}
+>
+  <p class="text-center text-[15px] font-bold">Almacén Don Julio</p>
+  <p class="text-center">Factura B 0001-00000427</p>
+  <div class={CORTE}>
+    {
+      RENGLONES.map(([producto, importe]) => (
+        <p class="flex justify-between gap-3">
+          <span>{producto}</span>
+          <span>{importe}</span>
+        </p>
+      ))
+    }
+  </div>
+  <div class={CORTE}>
+    <p class="flex justify-between gap-3 text-[17px] font-bold">
+      <span>Total</span><span>$ 17.680,00</span>
+    </p>
+    <p class="flex justify-between gap-3">
+      <span>QR Mercado Pago</span><span>17.680,00</span>
+    </p>
+  </div>
+  <div class:list={[CORTE, 'flex items-center gap-3.5']}>
+    <img src={qr.src} width="74" height="74" alt="" class="flex-none" />
+    <p>CAE 75520000000427<br />Vence 05/01/2027<br />Autorizada por ARCA</p>
+  </div>
+</div>

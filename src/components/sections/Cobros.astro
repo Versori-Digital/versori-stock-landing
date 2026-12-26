@@ -1,0 +1,80 @@
+---
+import cobrar from '../../assets/capturas/cobrar.webp';
+import CelularQr from '../dibujos/CelularQr.astro';
+import Onda from '../formas/Onda.astro';
+import Captura from '../ui/Captura.astro';
+import ListaConLineas from '../ui/ListaConLineas.astro';
+
+const MEDIOS = [
+  { titulo: 'Efectivo', detalle: 'con el vuelto calculado.' },
+  {
+    titulo: 'QR de Mercado Pago',
+    detalle: 'con el importe justo. El cliente paga y la venta se confirma sola.',
+  },
+  {
+    titulo: 'Débito, crédito y transferencia',
+    detalle: 'cada uno con su total al cierre.',
+  },
+  {
+    titulo: 'Fiado',
+    detalle: 'queda en la cuenta del cliente, con lo que debe y desde cuándo.',
+  },
+  {
+    titulo: 'Pago mixto',
+    detalle: 'mitad en efectivo y mitad con tarjeta, en la misma venta.',
+  },
+];
+---
+
+<Onda class="text-electrico" />
+<section class="margen bg-electrico pt-8 pb-16 text-white">
+  <div class="flex flex-wrap items-center gap-x-[72px] gap-y-12">
+    <div class="min-w-0 flex-[2_1_340px]">
+      <h2 id="cobros" class="titulo max-w-[9ch]">Cobrá como te paguen</h2>
+      <p class="bajada text-lila-claro">
+        Un número por cada medio de pago y Enter. La fila avanza y al cierre sabés
+        cuánto entró por cada lado.
+      </p>
+      <ListaConLineas items={MEDIOS} sobreColor />
+    </div>
+    <div class="cobro">
+      <Captura
+        src={cobrar}
+        alt="Ventana de cobro con seis medios de pago y factura A elegida"
+        recortable={false}
+        class="border-transparent"
+      />
+      <div class="qr"><CelularQr /></div>
+    </div>
+  </div>
+</section>
+<Onda class="text-electrico" invertida />
+
+<style>
+  .cobro {
+    position: relative;
+    flex: 3 1 min(100%, 480px);
+    min-width: 0;
+    padding: 0 20% 40px 0;
+  }
+
+  .qr {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 34%;
+    max-width: 240px;
+  }
+
+  @media (max-width: 820px) {
+    .cobro {
+      padding: 0;
+    }
+
+    .qr {
+      position: relative;
+      width: 240px;
+      margin: -40px auto 0;
+    }
+  }
+</style>
