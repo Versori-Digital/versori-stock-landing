@@ -1,0 +1,36 @@
+---
+import { CONTACTO } from '../config';
+import { ACTUALIZADA, PRIVACIDAD } from '../data/privacidad';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  titulo="Política de privacidad — Versori Stock"
+  descripcion="Qué datos guarda Versori Stock, para qué los usa y cómo pedir que se borren."
+>
+  <article class="margen aire-arriba aire-abajo">
+    <h1 class="titulo max-w-[14ch]">Política de privacidad</h1>
+    <p class="bajada text-tinta-suave">Última actualización: {ACTUALIZADA}.</p>
+    <div class="max-w-[68ch] space-y-10 text-[17px] leading-[1.65]">
+      {
+        PRIVACIDAD.map(({ titulo, parrafos, puntos }) => (
+          <section class="space-y-3">
+            <h2 class="text-2xl font-bold tracking-tight">{titulo}</h2>
+            {parrafos?.map((parrafo) => <p>{parrafo}</p>)}
+            {puntos && (
+              <ul class="list-disc space-y-2 pl-5">
+                {puntos.map((punto) => (
+                  <li>{punto}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+      <p>
+        Contacto: {" "}
+        <a href={CONTACTO.emailHref} class="underline">{CONTACTO.email}</a>
+      </p>
+    </div>
+  </article>
+</Layout>
