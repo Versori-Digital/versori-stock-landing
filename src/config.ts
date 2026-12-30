@@ -1,9 +1,14 @@
 /**
  * Única fuente de verdad para URLs externas, descargas y contacto.
  *
- * Al conectar un dominio propio, cambiar `URL_DESCARGAS` a
- * `https://descargas.<dominio>/` y `SITIO.url` al nuevo dominio.
+ * `SITIO.url` va igual que `site` en `astro.config.mjs`.
  */
+
+/**
+ * En `false`, los botones dicen "Próximamente" y la página no consulta ni
+ * enlaza ningún instalador.
+ */
+export const DESCARGAS_ABIERTAS: boolean = false;
 
 export const URL_DESCARGAS =
   import.meta.env.PUBLIC_URL_DESCARGAS ??
@@ -21,7 +26,7 @@ export const SITIO = {
   eslogan: 'Gestión comercial y punto de venta para comercios argentinos',
   descripcion:
     'Cajas, stock, facturas de ARCA y Mercado Pago en un solo sistema. Tu negocio vende aunque se corte internet, y lo manejás desde la web.',
-  url: 'https://versori-stock.pages.dev',
+  url: 'https://www.versoristock.com',
   idioma: 'es-AR',
   versoriReservas: 'https://versorisports.com',
 } as const;
