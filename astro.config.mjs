@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://versori-stock.pages.dev',
+  site: 'https://www.versoristock.com',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],

@@ -1,4 +1,4 @@
-import { URL_DESCARGAS, URL_MANIFIESTO_OVERRIDE } from '../config';
+import { DESCARGAS_ABIERTAS, URL_DESCARGAS, URL_MANIFIESTO_OVERRIDE } from '../config';
 import {
   normalizarBase,
   resolverManifiesto,
@@ -45,6 +45,7 @@ function escribirVersion(selector: string, version: string | undefined): void {
 
 /** Pone en los botones los instaladores de la última versión publicada. */
 export async function iniciarDescargas(): Promise<void> {
+  if (!DESCARGAS_ABIERTAS) return;
   const { windows, linux } = await buscarUltimaVersion();
   enlazar('exe', windows.exeUrl);
   enlazar('appimage', linux.appimageUrl);

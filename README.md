@@ -1,6 +1,6 @@
 # Versori Stock — Landing
 
-Sitio público y página de descargas de **Versori Stock**, construido con **Astro** y **Tailwind CSS v4** como sitio estático para **Cloudflare Pages**.
+Sitio público y página de descargas de **Versori Stock**, construido con **Astro** y **Tailwind CSS v4** como sitio estático servido por nginx en el servidor de Versori.
 
 ## Desarrollo local
 
@@ -12,6 +12,8 @@ npm run dev
 Abre en `http://localhost:4321`.
 
 ### Probar botones de descarga en local sin tocar R2
+
+Con `DESCARGAS_ABIERTAS = true` en `src/config.ts`.
 
 Mientras el bucket R2 no tenga una versión publicada (o para probar versiones sin pegarle a producción), creá un `.env` local copiando `.env.example` y activando:
 
@@ -41,32 +43,48 @@ npm run preview
 
 La salida estática queda en `dist/`.
 
-## Configuración para Cloudflare Pages y R2
+## Publicación
 
-- **Cloudflare Pages (vía GitHub Actions, `.github/workflows/deploy.yml`):**
-  - Nombre del proyecto en Pages: `versori-stock` (`https://versori-stock.pages.dev`)
-  - Secrets del repo en GitHub (`Settings → Secrets and variables → Actions`):
-    - `CLOUDFLARE_API_TOKEN` (permiso `Account · Cloudflare Pages · Edit`)
-    - `CLOUDFLARE_ACCOUNT_ID`
-  - Cada `push` a `main` corre `npm test`, `npm run build` (Node 24 vía `.nvmrc`) y publica `dist/`.
-- **CORS del bucket R2 (`versori-stock-releases` → Settings → CORS policy):**
-  Permitir `GET` desde `https://versori-stock.pages.dev` (y `http://localhost:4321` para pruebas locales):
+Vive en `https://www.versoristock.com`. Son archivos: la imagen (`Dockerfile`) los
+compila y los sirve con nginx, sin Node corriendo.
 
-  ```json
-  [
-    {
-      "AllowedOrigins": [
-        "https://versori-stock.pages.dev",
-        "http://localhost:4321"
-      ],
-      "AllowedMethods": ["GET", "HEAD"],
-      "AllowedHeaders": ["*"],
-      "MaxAgeSeconds": 3600
-    }
-  ]
-  ```
+- Cada `push` a `main` corre `.github/workflows/deploy.yml`: tests, imagen en GHCR
+  y despliegue en el servidor, sin corte.
+- El dominio, HTTPS y la redirección a `www` están en `versori-infra`
+  (`stacks/edge/nginx/sites/stock.conf`). La caché y las cabeceras, en
+  `nginx/nginx.conf` de este repo.
+- Secrets del repo: `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` y `DEPLOY_HOST`.
+- Volver atrás o publicar sin GitHub Actions: `docs/runbooks/deploy-y-rollback.md`
+  de `versori-infra`.
 
-- **Al conectar dominio propio:**
-  1. En Cloudflare Pages → Custom domains, agregar el dominio.
-  2. En `src/config.ts`, cambiar `URL_DESCARGAS` a `https://descargas.<dominio>/` y `SITIO.url` (también `site` en `astro.config.mjs`).
-  3. Actualizar `homepage` del `.deb` en `apps/desktop/package.json` del monorepo `versori-stock`.
+Para probar la imagen en local:
+
+```bash
+docker build -t versori-stock-landing .
+docker run --rm -p 8080:8080 versori-stock-landing
+```
+
+## Descargas (R2)
+
+Están apagadas: con `DESCARGAS_ABIERTAS = false` en `src/config.ts` los botones
+dicen "Próximamente" y no hay nada para bajar. Para abrirlas, pasarlo a `true` y
+revisar el permiso de abajo.
+
+Los instaladores están en el bucket `versori-stock-releases`. Su CORS policy
+(Settings) tiene que permitir la dirección de la landing; si falta, los botones
+dicen "Próximamente":
+
+```json
+[
+  {
+    "AllowedOrigins": [
+      "https://www.versoristock.com",
+      "https://versori-stock.pages.dev",
+      "http://localhost:4321"
+    ],
+    "AllowedMethods": ["GET", "HEAD"],
+    "AllowedHeaders": ["*"],
+    "MaxAgeSeconds": 3600
+  }
+]
+```
